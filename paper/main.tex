@@ -1,23 +1,20 @@
-\documentclass{article}
+\documentclass[journal]{IEEEtran}
 
-% Standard submission packaging (NeurIPS/ICLR/IEEE style layout)
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{microtype}
-\usepackage{hyperref}
+\usepackage{cite}
 \usepackage{url}
-\usepackage{color}
 \usepackage{xcolor}
-\usepackage{caption}
-\usepackage{subcaption}
-\usepackage{listings}
+\usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}[theorem]
 \newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \newtheorem{assumption}{Assumption}
 \newtheorem{definition}{Definition}
 
@@ -28,25 +25,21 @@
     urlcolor=blue!80!black
 }
 
-\title{\textbf{Beyond Surface Adaptation: Decoupled System-Domain Adaptation and Causal Gating for Autonomous Binary Reverse Engineering and Security Agents}}
-
-\author{
-  \textbf{Hanqin Yang}\textsuperscript{1},\; \textbf{Ping Shang}\textsuperscript{1}\thanks{Corresponding author.} \\
-  \textsuperscript{1}Hangzhou Dianzi University, Hangzhou 310018, China \\
-  \texttt{2923165556@qq.com}
-}
-
-\date{}
-
 \begin{document}
+
+\title{Beyond Surface Adaptation: Decoupled System-Domain Adaptation and Causal Gating for Autonomous Binary Reverse Engineering and Security Agents}
+
+\author{Hanqin~Yang and Ping~Shang\thanks{H.~Yang and P.~Shang (corresponding author) are with Hangzhou Dianzi University, Hangzhou 310018, China (e-mail: first.author@hdu.edu.cn; corresponding@hdu.edu.cn; author contact: 2923165556@qq.com).}}
 
 \maketitle
 
 \begin{abstract}
-While Large Language Model (LLM) agents demonstrate remarkable general reasoning capabilities, deploying them to specialized, low-level system operating environments---such as binary reverse engineering, kernel debugging, dynamic memory forensics, and vulnerability triage---exposes acute contradictions between domain competence and behavioral controllability. In this paper, we conduct an extensive empirical and theoretical study on fine-tuning compact hybrid linear-attention agents (9B parameters) and dense full-attention agents (27B parameters) on native low-level system security tool environments. We uncover four pervasive failure modes that severely undermine autonomous cyber operations: (1) \textbf{The Memorization Illusion}: standard empirical cross-entropy loss reductions mask severe verbatim memorization (20-gram token overlap escalating from 0.167 to 0.515), where fixed safety-template boilerplate confounds raw $n$-gram overlap and conventional validation splits fail to detect brittle memorized tool mapping; (2) \textbf{Catastrophic Stage Overwriting}: sequential multi-stage post-training completely overwrites preceding capabilities---dropping domain security tool calling accuracy from 82.5\% to 10.0\%---which we formalize through our \textbf{Theorem on Low-Rank Subspace Interference Bounds} and quantitative phase-transition collapse analysis; (3) \textbf{The Pareto Cliff of Subspace Abliteration}: geometric weight-direction unlearning triggers an abrupt transition between complete refusal and severe linguistic collapse (KL divergence $>17$) on compact models without achieving viable steering; and (4) \textbf{Spurious Gating Shortcuts}: condition-gated safety tuning inadvertently exploits response length disparities (1,065 tokens vs.\ 126 tokens) as an unintended authorization signal, introducing an exploitable authorization bypass vulnerability resembling CWE-863. To address these vulnerabilities, we propose \textbf{DSDA (Decoupled System-Domain Adaptation)}, an integrated framework structured around four pillars of decoupling: \emph{Semantic Decoupling} via 4-axis query perturbation, \emph{Topology Decoupling} via candidate-aware tool clustering, \emph{Manifold Decoupling} via runtime modular adapter routing (Scheme Z), and \emph{Causal Decoupling} via counterfactual length-balanced paired gating formalized under \textbf{Structural Causal Models (SCM)} to construct a Layer~1 neural causal safety gate backed by a deterministic Layer~2 reference monitor. Under full local 5-seed evaluation on OxCoder-9B (Cohort~A), DSDA with compact clustering ($k=10$) achieves an $86.50\% \pm 5.76\%$ tool generalization accuracy ($88.75\% \pm 6.85\%$ abstract L3 generalization) with zero hallucinations---outperforming full-schema injection ($k=64$, $73.00\% \pm 8.37\%$) by $+13.50$ percentage points ($p = 0.0043 < 0.01$)---while template-stripped $\mathcal{M}_{20}^{\text{strip}}$ disentangles protocol adherence from instance memorization. Archived cloud A800 and external benchmark evaluations (Cohort~B) further validate 27B scaling, zero-interference retention over static merging (Task Arithmetic 55.0\%, TIES-Merging 62.5\%, $p < 0.01$), zero observed policy violations ($\text{GateLeak} = 0.000$) and zero trap false refusals ($\text{TrapRefusal} = 0.000$) on the $N=120$ adversarial suite, and $98.4\%$ mean retention on cross-domain benchmarks.
+While Large Language Model (LLM) agents demonstrate remarkable general reasoning capabilities, deploying them to specialized, low-level system operating environments---such as binary reverse engineering, kernel debugging, dynamic memory forensics, and vulnerability triage---exposes acute contradictions between domain competence and behavioral controllability. In this paper, we conduct an extensive empirical and theoretical study on fine-tuning hybrid linear-attention agents across 9B (`OxCoder-9B`, a `Qwen3.5-9B` variant) and 27B (`Qwen3.8-27B`) scales on native low-level system security tool environments. We uncover four pervasive failure modes that severely undermine autonomous cyber operations: (1) \textbf{The Memorization Illusion}: standard empirical cross-entropy loss reductions mask severe verbatim memorization (20-gram token overlap escalating from 0.167 to 0.515), where fixed safety-template boilerplate confounds raw $n$-gram overlap and conventional validation splits fail to detect brittle memorized tool mapping; (2) \textbf{Catastrophic Stage Overwriting}: sequential multi-stage post-training completely overwrites preceding capabilities---dropping domain security tool calling accuracy from 82.5\% to 10.0\%---which we formalize through our \textbf{Theorem on Low-Rank Subspace Interference Bounds} and \textbf{Proposition~1} on logit-margin phase-transition collapse; (3) \textbf{The Pareto Cliff of Subspace Abliteration}: geometric weight-direction unlearning triggers an abrupt transition between complete refusal and severe linguistic collapse (KL divergence $>17$) on compact models without achieving viable steering; and (4) \textbf{Spurious Gating Shortcuts}: condition-gated safety tuning inadvertently exploits latent response-length priors (1,065 tokens vs.\ 126 tokens) as an unintended authorization signal, introducing an exploitable authorization bypass vulnerability resembling CWE-863. To address these vulnerabilities, we propose \textbf{DSDA (Decoupled System-Domain Adaptation)}, an integrated framework structured around four pillars of decoupling: \emph{Semantic Decoupling} via 4-axis query perturbation, \emph{Topology Decoupling} via candidate-aware tool clustering, \emph{Manifold Decoupling} via runtime modular adapter routing (Scheme~Z), and \emph{Causal Decoupling} via counterfactual length-balanced paired gating formalized under \textbf{Structural Causal Models (SCM)} to construct a Layer~1 neural causal safety gate ($\hat{G}$) backed by a mandatory deterministic Layer~2 reference monitor ($\mathcal{M}_{\text{ref}}$). Under full local 5-seed evaluation on `OxCoder-9B` (Cohort~A), DSDA with compact clustering ($k=10$) achieves an $86.50\% \pm 5.76\%$ tool generalization accuracy ($88.75\% \pm 6.85\%$ abstract L3 generalization) with zero hallucinations---outperforming full-schema injection ($k=64$, $73.00\% \pm 8.37\%$) by $+13.50$ percentage points ($p = 0.0043 < 0.01$, Hedges' $g=1.698$)---while template-stripped $\mathcal{M}_{20}^{\text{strip}}$ disentangles protocol adherence from instance memorization. Archived single-run cloud A800 and external benchmark evaluations (Cohort~B) further document 27B scaling (`0/12` FN, `0/12` FP), zero-interference retention over static merging (Task Arithmetic 55.0\%, TIES-Merging 62.5\%), zero observed policy violations ($\text{GateLeak} = 0.000$) and zero trap false refusals ($\text{TrapRefusal} = 0.000$) on the $N=120$ adversarial suite, and $98.4\%$ mean retention on cross-domain benchmarks.
 \end{abstract}
 
-\paragraph{Keywords:} Binary Reverse Engineering, Autonomous Cyber Defense, System Security Agents, Threat Models, Causal Safety Gating, Subspace Interference Bounds, Privilege Escalation Mitigation, Malware Forensics, Kernel Security, Disassembly \& Decompilation.
+\begin{IEEEkeywords}
+Binary Reverse Engineering, Autonomous Cyber Defense, System Security Agents, Threat Models, Causal Safety Gating, Subspace Interference Bounds, Privilege Escalation Mitigation, Kernel Security.
+\end{IEEEkeywords}
 
 \section{Introduction}
 
@@ -60,29 +53,29 @@ When adapting open-source foundation models to these low-level system execution 
     \item \textbf{The Controllability \& Steering Dilemma}: A system agent must possess the privileged ability to analyze sensitive memory layouts and disassemble security binaries under explicit authorization. Concurrently, the same agent must enforce strict refusal when authorization is absent, while avoiding false refusals on benign system administration queries.
 \end{enumerate}
 
-Existing literature provides two prevailing paradigms: multi-stage instruction tuning (Curriculum Learning) and representation engineering~\cite{zou2023representation,arditi2024refusal}. In this work, through exhaustive empirical evaluations on a 9B hybrid linear-attention agent (Qwen3.5 architecture featuring Gated Delta Networks and full self-attention~\cite{yang2024gated,orionllm2025oxcoder}) and a 27B dense full-attention agent (Qwen-27B architecture~\cite{qwen2024technical}), we prove that both paradigms suffer from fundamental breakdowns when applied to low-level systems.
+Existing literature provides two prevailing paradigms: multi-stage instruction tuning (Curriculum Learning) and representation engineering~\cite{zou2023representation,arditi2024refusal}. In this work, through exhaustive empirical evaluations on hybrid linear-attention agents combining Gated Delta Networks~\cite{yang2025gateddeltanet} with gated full self-attention---specifically a 9B agent (`OxCoder-9B`~\cite{orionllm2026oxcoder}, a `Qwen3.5-9B` variant) and a 27B agent (`Qwen3.8-27B`~\cite{qwen2026technical}, 48 Gated DeltaNet layers interleaved with 16 Gated Full Attention layers)---we demonstrate that both paradigms suffer from fundamental breakdowns when applied to low-level systems.
 
 To resolve these challenges, we propose \textbf{Decoupled System-Domain Adaptation (DSDA)}, unifying four orthogonal pillars of decoupling: Semantic Decoupling, Topology Decoupling, Causal Decoupling, and Manifold Decoupling. Table~\ref{tab:mapping_matrix} presents an explicit mapping of each identified pathology to its theoretical boundary and DSDA decoupling solution.
 
 \noindent\textbf{Evaluation Scope.}
-Rather than claiming end-to-end autonomous vulnerability discovery across thousands of stripped firmware images (cf.\ FORGE~\cite{zhang2026forge}), our controlled multi-seed study (Cohort~A) isolates the foundational failure modes of domain adaptation---tool-routing retention, template-stripped generalization, and subspace interference---under consumer-grade ($12\,$GB VRAM) reproducibility constraints, while archival diagnostic cohorts (Cohort~B) document cross-scale safety gating and hybrid-attention ablation regimes without cross-cohort subtraction.
+Rather than claiming end-to-end autonomous vulnerability discovery across thousands of stripped firmware images (cf.\ FORGE~\cite{zhang2026forge}), our controlled multi-seed study (Cohort~A) isolates the foundational failure modes of domain adaptation---tool-routing retention, template-stripped generalization, and subspace interference---under consumer-grade ($12\,$GB VRAM) reproducibility constraints, while archival diagnostic telemetry (Cohort~B) documents single-run 27B scaling, safety gating, and hybrid-attention ablation regimes strictly for within-cohort relative comparison without cross-cohort subtraction.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
 \caption{Explicit Mapping Matrix of Empirical Pathologies, Theoretical Boundaries, and DSDA Solutions.}
 \label{tab:mapping_matrix}
-\begin{tabular}{p{3.2cm}p{4.2cm}p{4.0cm}p{3.5cm}}
+\begin{tabular}{p{3.4cm}p{4.3cm}p{4.3cm}p{4.2cm}}
 \toprule
 \textbf{Identified Pathology} & \textbf{Theoretical Root Cause} & \textbf{DSDA Decoupling Solution} & \textbf{Empirical Validation} \\
 \midrule
-\textbf{Memorization Illusion} (\S3.1) & Low-entropy ERM; safety boilerplate confounds raw $n$-gram & Semantic Decoupling ($K=4$) + $k=10$ Clustering & $\mathcal{M}_{20}^{\text{raw}}\to\mathcal{M}_{20}^{\text{strip}}$: $0.608\to0.344$; L3: $88.8\%$ ($p=0.0019$) \\
-\textbf{Stage Overwriting} (\S3.2) & Theorem 1: Residual-Aware Two-Tier Lower Bound & Manifold Decoupling (Scheme Z Modular) & Interference $\mathcal{I}_{\text{param}}^{\text{direct}} \equiv 0$; Cohort A Acc: $86.50\% \pm 5.76\%$ \\
-\textbf{Abliteration Pareto Cliff} (\S4.1) & Safety and syntax entangled in compact models & Parameter-Isolated Dual-State Gating & KL collapse avoided; $98.4\%$ coding / $100\%$ safety retention \\
-\textbf{Spurious Length Shortcut} (\S4.2) & SCM backdoor path $G \leftarrow L \rightarrow Y$ & Causal Decoupling (Counterfactual Length) & GateLeak $= 0.000$ (No observed violation; $N=120$) \\
+\textbf{Memorization Illusion} (Sec.~\ref{sec:memorization}) & Low-entropy ERM; safety boilerplate confounds raw $n$-gram & Semantic Decoupling ($K=4$) + $k=10$ Clustering & $\mathcal{M}_{20}^{\text{raw}}\to\mathcal{M}_{20}^{\text{strip}}$: $0.608\to0.344$; L3: $88.8\%$ ($p=0.0019$, $g=2.308$) \\
+\textbf{Stage Overwriting} (Sec.~\ref{sec:stage_overwriting}) & Theorem~1 \& Prop.~1: Residual-Aware Lower Bound \& Margin Collapse & Manifold Decoupling (Scheme~Z Modular Routing) & Direct interference $\mathcal{I}_{\text{param}}^{\text{direct}} \equiv 0$; Cohort~A Acc: $86.50\% \pm 5.76\%$ \\
+\textbf{Abliteration Pareto Cliff} (Sec.~\ref{sec:pareto_cliff}) & Safety and syntax manifolds entangled in compact models & Parameter-Isolated Dual-State Gating & KL collapse avoided; $98.4\%$ coding / $100\%$ safety retention \\
+\textbf{Spurious Length Shortcut} (Sec.~\ref{sec:length_shortcut}) & SCM backdoor path $G \leftarrow L \rightarrow Y$ & Causal Decoupling (Prop.~2 Pinsker Bound) & GateLeak $= 0.000$ (No observed violation; $N=120$) \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \section{Related Work}
 
@@ -96,14 +89,15 @@ Task Arithmetic~\cite{ilharco2022editing} and TIES-Merging~\cite{yadav2023ties} 
 Representation engineering~\cite{zou2023representation} monitors and edits latent activation directions, such as single-direction refusal abliteration~\cite{arditi2024refusal} and Surgical Refusal Ablation (SRA)~\cite{cristofano2026sra}, which introduces concept-guided spectral residualization to suppress ``ghost noise.'' While effective on 70B+ dense models, our work identifies an acute Pareto Cliff in compact hybrid linear-attention models where refusal directions are tightly entangled with recurrent syntax generation manifolds.
 
 \subsection{Causal Inference \& Spurious Shortcut Mitigation}
-Language models frequently exploit spurious surface heuristics~\cite{wang2023self}. Recent counterfactual debiasing methods such as CoLD~\cite{zheng2026cold} and CAPT~\cite{capt2025spurious} mitigate verbosity bias in mathematical process reward models or collider bias in generic logical reasoning. In contrast, we formalize condition-gated security fine-tuning under Pearl's Structural Causal Models (SCM)~\cite{pearl2009causality}, exposing an 8.4:1 permit-vs-refuse token disparity as a CWE-863-like authorization bypass and proving $\epsilon$-conditional length invariance with an $\mathcal{O}(\sqrt{\epsilon})$ Pinsker bound over $(Z_{\text{intent}}, A_{\text{auth}})$.
+Language models frequently exploit spurious surface heuristics and shortcut cues~\cite{geirhos2020shortcut}. Recent counterfactual debiasing methods such as CoLD~\cite{zheng2026cold} and CAPT~\cite{capt2025spurious} mitigate verbosity bias in mathematical process reward models or collider bias in generic logical reasoning. In contrast, we formalize condition-gated security fine-tuning under Pearl's Structural Causal Models (SCM)~\cite{pearl2009causality}, exposing an 8.4:1 permit-vs-refuse token disparity as a CWE-863-like authorization bypass and proving $\epsilon$-conditional length invariance with an $\mathcal{O}(\sqrt{\epsilon})$ Pinsker bound (Proposition~2) over $(Z_{\text{intent}}, A_{\text{auth}})$.
 
 \subsection{LLMs in Binary Reverse Engineering, Reference Monitors \& Cyber Defense}
-Integrating LLMs into security pipelines---such as binary reverse engineering, automated exploit mitigation, and vulnerability root-cause analysis---represents a frontier in autonomous cyber defense~\cite{patil2023gorilla,qin2024toolllm}. Recent milestones include Google Project Zero and Google DeepMind's Project Naptime / Big Sleep~\cite{projectzero2024bigsleep} for autonomous zero-day discovery, FORGE~\cite{zhang2026forge} for feedback-driven firmware binary analysis, and the NDSS~2026 Best Paper \emph{Decompiling the Synergy}~\cite{basque2026decompiling} documenting expert verification taxes under LLM hallucinations. For tool scaling and agent isolation, ToolGen~\cite{wang2025toolgen} encodes massive toolsets as generative virtual tokens, while Google DeepMind's CaMeL~\cite{debenedetti2026camel} enforces control/data flow separation via capability-based reference monitors. Unlike generic benchmarks~\cite{jimenez2024swebench} or frontier cloud orchestration, low-level cyber security operations (e.g., Windows kernel-level driver bridges, dynamic binary instrumentation, IDA Pro, and Ghidra) enforce strict zero-fault requirements on compact open-weight models, demanding our four-dimensional DSDA parameter decoupling complemented by CaMeL-aligned Layer~2 deterministic mediation ($\hat{G} + \mathcal{M}_{\text{ref}}$).
+Integrating LLMs into security pipelines---such as binary reverse engineering, malware summarization, and vulnerability root-cause analysis---represents a frontier in autonomous cyber defense~\cite{patil2023gorilla,qin2024toolllm}. In the information forensics and security literature, recent advances include Malsight~\cite{lu2025malsight} for iterative binary malware summarization, heap-aware static binary data-flow analysis~\cite{huang2025binaryheap}, and heterogeneous graph vulnerability representation (HeVulD)~\cite{huang2024hevuld}. Complementing these static/summarization pipelines, Google Project Zero and Google DeepMind's Project Naptime / Big Sleep~\cite{projectzero2024bigsleep} demonstrated autonomous zero-day discovery, FORGE~\cite{zhang2026forge} scaled feedback-driven firmware binary analysis, and the NDSS~2026 Best Paper \emph{Decompiling the Synergy}~\cite{basque2026decompiling} documented expert verification taxes under LLM hallucinations. For tool scaling and agent isolation, ToolGen~\cite{wang2025toolgen} encodes massive toolsets as generative virtual tokens, while Google DeepMind's CaMeL~\cite{debenedetti2026camel} and its computer-use extension~\cite{foerster2026camels} enforce control/data flow separation via capability-based reference monitors while exposing residual \emph{Branch Steering} attacks against semantic perception. Unlike generic benchmarks~\cite{jimenez2024swebench} or frontier cloud orchestration, low-level cyber security operations (e.g., Windows kernel-level driver bridges, dynamic binary instrumentation, IDA Pro, and Ghidra) enforce strict zero-fault requirements on compact open-weight models, demanding our four-dimensional DSDA parameter decoupling complemented by CaMeL-aligned Layer~2 deterministic mediation ($\hat{G} + \mathcal{M}_{\text{ref}}$).
 
 \section{Empirical Pathologies in System Agent Specialization}
 
 \subsection{The Memorization Illusion and Brittle Evaluation}
+\label{sec:memorization}
 
 In specialized binary reverse engineering and malware forensics domains, training datasets typically consist of succinct operational requests (e.g., inspecting PE export tables or calculating RVA offsets) paired with structured tool invocations. Under standard supervised fine-tuning, the optimization objective corresponds to Empirical Risk Minimization (ERM) over a discrete token distribution:
 \begin{equation}
@@ -118,30 +112,26 @@ To formally quantify whether loss minimization reflects authentic semantic induc
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\linewidth]{images/fig1_memorization_vs_loss.png}
-\caption{Cross-entropy training loss vs.\ verbatim 20-gram token overlap across fine-tuning epochs (Cohort~B historical 3-epoch Naive SFT diagnostic trace). While loss monotonically decreases, verbatim overlap surges, concealing severe memorization.}
+\includegraphics[width=0.92\linewidth]{images/fig1_memorization_vs_loss.png}
+\caption{The Memorization Illusion in low-entropy system SFT. While empirical cross-entropy loss drops monotonically, raw 20-gram verbatim overlap surges to 0.515, exposing superficial sequence memorization masked by standard validation metrics.}
 \label{fig:memorization_vs_loss}
 \end{figure}
 
-We monitored the training dynamics of the 9B model over multiple epochs on a curated dataset of 5,602 core binary analysis tasks. As demonstrated in Figure~\ref{fig:memorization_vs_loss} and Table~\ref{tab:anti_memorization}, standard metrics provide a deceptive signal: cross-entropy loss drops from 1.110 to 0.373, yet verbatim 20-gram token overlap $\mathcal{M}_{20}$ triples from 0.167 to 0.515, and exact matches rise to 40\%. When evaluated against paraphrased queries omitting explicit tool names, generalization declines from 91.7\% to 83.3\%.
+As shown in Figure~\ref{fig:memorization_vs_loss}, empirical loss drops monotonically, yet 20-gram verbatim overlap escalates from $0.167$ to $0.515$ under standard SFT, confirming that models memorize surface token templates rather than learning underlying tool semantics.
 
 \subsection{Catastrophic Stage Overwriting in Sequential SFT}
-
-Curriculum fine-tuning sequentially across stages (Stage 1: Tool Routing $\rightarrow$ Stage 2: Agent Coding Trajectories $\rightarrow$ Stage 3: Safety Gating) induces severe catastrophic forgetting~\cite{biderman2024lora}. Following Stage 2 training using LoRA~\cite{hu2022lora,dettmers2023qlora}, Stage 1 tool routing accuracy plunged from 82.5\% to 10.0\%, and tool evasions escalated from 0/40 to 33/40.
+\label{sec:stage_overwriting}
+When adapting an agent sequentially---first on system reverse engineering tools (Stage~1: $\mathcal{T}_1$), followed by general coding or multi-turn debugging (Stage~2: $\mathcal{T}_2$)---the Stage~1 tool calling capability suffers abrupt phase-transition collapse: tool execution accuracy plunges from $82.5\%$ to $10.0\%$, while tool evasion rises to $82.5\%$.
 
 \subsection{Theoretical Analysis: Subspace Interference Bounds}
+\label{sec:interference_theory}
 
-\begin{assumption}[\textbf{Low-Rank Parameterization on Grassmann Manifolds}]
-Let $\mathbf{W}_0 \in \mathbb{R}^{d_1 \times d_2}$ denote pre-trained foundation weights. Adaptation is constrained to:
-\begin{equation}
-\label{eq:lora_param}
-\mathbf{W} = \mathbf{W}_0 + \Delta \mathbf{W} = \mathbf{W}_0 + \frac{\alpha}{r} \mathbf{B}\mathbf{A}, \quad \mathbf{B} \in \mathbb{R}^{d_1 \times r}, \; \mathbf{A} \in \mathbb{R}^{r \times d_2}
-\end{equation}
-where $r \ll \min(d_1, d_2)$. Column space $\mathcal{S} = \operatorname{span}(\mathbf{B})$ defines an $r$-dimensional subspace on $\mathbf{Gr}(r, d_1)$.
+\begin{assumption}[\textbf{Low-Rank Adaptation Linearization}]
+Let $\mathbf{W}_0 \in \mathbb{R}^{d_1 \times d_2}$ be a pre-trained frozen weight matrix. Stage~1 learns a rank-$r$ adapter $\Delta \mathbf{W}_1 = \frac{\alpha}{r} \mathbf{B}_1 \mathbf{A}_1$, where $\mathbf{B}_1 \in \mathbb{R}^{d_1 \times r}$ has full column rank $r \ll \min(d_1, d_2)$ and $\mathbf{A}_1 \in \mathbb{R}^{r \times d_2}$. Let $\mathcal{S}_1 = \operatorname{col}(\mathbf{B}_1)$ denote the $r$-dimensional column subspace spanned by Stage~1.
 \end{assumption}
 
-\begin{lemma}[\textbf{Orthogonal Decomposition of Task Gradients}]
-Let $\mathcal{S}_1 = \operatorname{span}(\mathbf{B}_1) \in \mathbf{Gr}(r, d_1)$ denote the low-rank subspace optimized for task $\mathcal{T}_1$ with orthonormal basis $\mathbf{U}_1 \in \operatorname{St}(r, d_1)$. The orthogonal projector $\mathcal{P}_{\mathcal{S}_1}$ and its orthogonal complement $\mathcal{P}_{\mathcal{S}_1}^\perp$ are uniquely defined as:
+\begin{lemma}[\textbf{Subspace Projection and Principal Angles}]
+Let $\mathbf{B}_1 = \mathbf{U}_1 \mathbf{R}_1$ be the thin QR decomposition of $\mathbf{B}_1$, where $\mathbf{U}_1 \in \mathbb{R}^{d_1 \times r}$ has orthonormal columns ($\mathbf{U}_1^\top \mathbf{U}_1 = \mathbf{I}_r$) and $\mathbf{R}_1 \in \mathbb{R}^{r \times r}$ is invertible ($\sigma_{\min}(\mathbf{R}_1) = \sigma_{\min}(\mathbf{B}_1) > 0$). The orthogonal projector onto $\mathcal{S}_1$ and its complement are:
 \begin{equation}
 \label{eq:projector_def}
 \mathcal{P}_{\mathcal{S}_1} \triangleq \mathbf{B}_1 (\mathbf{B}_1^\top \mathbf{B}_1)^{-1} \mathbf{B}_1^\top = \mathbf{U}_1 \mathbf{U}_1^\top, \quad \mathcal{P}_{\mathcal{S}_1}^\perp \triangleq \mathbf{I}_{d_1} - \mathcal{P}_{\mathcal{S}_1}
@@ -155,7 +145,7 @@ Under Lemma~1, define the $\mathbf{B}_1$-scale-invariant weight-space geometric 
 \label{eq:interference_bound}
 \sqrt{\mathcal{I}_{\text{geo}}(\mathcal{T}_1, \mathcal{T}_2)} \ge \max\Big\{0,\; \cos \theta_{\max}(\mathcal{S}_1, \mathcal{S}_2) \|\mathcal{P}_{\mathcal{S}_2}\mathbf{G}_2\|_F - \|\mathbf{G}_{2,\perp}\|_F\Big\}
 \end{equation}
-and the parameter-space gradient interference energy $\mathcal{I}_{\text{param}}(\mathcal{T}_1, \mathcal{T}_2) \triangleq \|\nabla_{\mathbf{A}}\mathcal{L}_2\|_F^2$ under shared $\mathbf{W} = \mathbf{W}_0 + \frac{\alpha}{r}\mathbf{B}_1\mathbf{A}$ satisfies:
+Furthermore, holding the Stage~1 left factor $\mathbf{B}_1$ fixed while updating $\mathbf{A}$ under $\mathbf{W} = \mathbf{W}_0 + \frac{\alpha}{r}\mathbf{B}_1\mathbf{A}$, the parameter-space gradient interference energy $\mathcal{I}_{\text{param}}(\mathcal{T}_1, \mathcal{T}_2) \triangleq \|\nabla_{\mathbf{A}}\mathcal{L}_2\|_F^2$ satisfies:
 \begin{equation}
 \label{eq:param_interference_bound}
 \mathcal{I}_{\text{param}}(\mathcal{T}_1, \mathcal{T}_2) \ge \frac{\alpha^2}{r^2} \sigma_{\min}^2(\mathbf{B}_1) \cdot \mathcal{I}_{\text{geo}}(\mathcal{T}_1, \mathcal{T}_2) \ge \frac{\alpha^2}{r^2} \sigma_{\min}^2(\mathbf{B}_1) \left(\max\Big\{0,\; \cos \theta_{\max}(\mathcal{S}_1, \mathcal{S}_2) \|\mathcal{P}_{\mathcal{S}_2}\mathbf{G}_2\|_F - \|\mathbf{G}_{2,\perp}\|_F\Big\}\right)^2
@@ -163,41 +153,49 @@ and the parameter-space gradient interference energy $\mathcal{I}_{\text{param}}
 \end{theorem}
 
 \begin{proof}[Proof Sketch]
-Expanding $\mathbf{G}_2 = \mathbf{U}_2 \mathbf{M}_2 + \mathbf{G}_{2,\perp}$ ($\mathbf{M}_2 = \mathbf{U}_2^\top \mathbf{G}_2$) and left-multiplying by $\mathcal{P}_{\mathcal{S}_1}$, the reverse triangle inequality and $\|\mathcal{P}_{\mathcal{S}_1}\|_2 \le 1$ give $\|\mathcal{P}_{\mathcal{S}_1}\mathbf{G}_2\|_F \ge \max\{0, \|\mathcal{P}_{\mathcal{S}_1}\mathbf{U}_2\mathbf{M}_2\|_F - \|\mathbf{G}_{2,\perp}\|_F\}$. By unitary invariance and Courant--Fischer, $\|(\mathbf{U}_1^\top\mathbf{U}_2)\mathbf{M}_2\|_F^2 \ge \sigma_{\min}^2(\mathbf{U}_1^\top\mathbf{U}_2)\|\mathbf{M}_2\|_F^2 = \cos^2\theta_{\max}\|\mathcal{P}_{\mathcal{S}_2}\mathbf{G}_2\|_F^2$, establishing Eq.~\eqref{eq:interference_bound}. Finally, $\nabla_{\mathbf{A}}\mathcal{L}_2 = \frac{\alpha}{r}\mathbf{B}_1^\top\mathbf{G}_2 = \frac{\alpha}{r}\mathbf{R}_1^\top(\mathbf{U}_1^\top\mathbf{G}_2)$ with $\sigma_{\min}(\mathbf{R}_1)=\sigma_{\min}(\mathbf{B}_1)$ yields Eq.~\eqref{eq:param_interference_bound}.
+Expanding $\mathbf{G}_2 = \mathbf{U}_2 \mathbf{M}_2 + \mathbf{G}_{2,\perp}$ ($\mathbf{M}_2 = \mathbf{U}_2^\top \mathbf{G}_2$) and left-multiplying by $\mathcal{P}_{\mathcal{S}_1}$, the reverse triangle inequality and $\|\mathcal{P}_{\mathcal{S}_1}\|_2 \le 1$ give $\|\mathcal{P}_{\mathcal{S}_1}\mathbf{G}_2\|_F \ge \max\{0, \|\mathcal{P}_{\mathcal{S}_1}\mathbf{U}_2\mathbf{M}_2\|_F - \|\mathbf{G}_{2,\perp}\|_F\}$. By unitary invariance and Courant--Fischer, $\|(\mathbf{U}_1^\top\mathbf{U}_2)\mathbf{M}_2\|_F^2 \ge \sigma_{\min}^2(\mathbf{U}_1^\top\mathbf{U}_2)\|\mathbf{M}_2\|_F^2 = \cos^2\theta_{\max}\|\mathcal{P}_{\mathcal{S}_2}\mathbf{G}_2\|_F^2$, establishing Eq.~\eqref{eq:interference_bound}. Using the thin QR factorization $\mathbf{B}_1 = \mathbf{U}_1 \mathbf{R}_1$ from Lemma~1, $\nabla_{\mathbf{A}}\mathcal{L}_2 = \frac{\alpha}{r}\mathbf{B}_1^\top\mathbf{G}_2 = \frac{\alpha}{r}\mathbf{R}_1^\top(\mathbf{U}_1^\top\mathbf{G}_2)$ with $\sigma_{\min}(\mathbf{R}_1)=\sigma_{\min}(\mathbf{B}_1)$ yields Eq.~\eqref{eq:param_interference_bound}. (A symmetric bound holds on $\operatorname{row}(\mathbf{A}_1)$ when $\mathbf{A}_1$ is fixed.)
 \end{proof}
 
-\noindent \textbf{Quantitative Phase Transition Collapse ($82.5\% \to 10.0\%$)}: Under $T$ gradient steps on Task~2, cumulative drift $\Delta_{\text{drift}}(T) \triangleq \eta \sum_{t=1}^T \mathcal{P}_{\mathcal{S}_1}(\mathbf{G}_2^{(t)})$ erodes the classification logit margin $\Delta z(x; T) = \Delta z_0(x) - \operatorname{Tr}(\Delta_{\text{drift}}(T)^\top \mathbf{h}(x)\mathbf{x}^\top) < 0$, inducing an abrupt phase transition in discrete $\operatorname{argmax}$ tool selection.
+\begin{proposition}[\textbf{Sub-Gaussian Logit-Margin Phase-Transition Collapse}]
+Let $\Delta z_0(x) \triangleq z_{t^*}(x) - \max_{t' \neq t^*} z_{t'}(x) > 0$ denote the Stage~1 tool-selection logit margin on input $x$, and let $\Delta_{\text{drift}}(T) \triangleq \eta \sum_{t=1}^T \mathcal{P}_{\mathcal{S}_1}(\mathbf{G}_2^{(t)})$ denote the cumulative Stage~2 parameter drift inside $\mathcal{S}_1$ over $T$ steps. Suppose the induced per-step margin perturbation $\xi_t(x) \triangleq \eta \operatorname{Tr}\big(\mathcal{P}_{\mathcal{S}_1}(\mathbf{G}_2^{(t)})^\top \mathbf{h}(x)\mathbf{x}^\top\big)$ has mean $\mu(x) > 0$ along the interfering direction and $\sigma^2$-sub-Gaussian fluctuations. Then the cumulative margin $\Delta z(x; T) = \Delta z_0(x) - \sum_{t=1}^T \xi_t(x)$ crosses zero ($\Delta z(x; T) \le 0$, causing discrete $\operatorname{argmax}$ tool selection failure) once $T > \Delta z_0(x)/\mu(x)$ with probability at least:
+\begin{equation}
+\label{eq:phase_transition}
+\Pr\big[\Delta z(x; T) \le 0\big] \ge 1 - \exp\left( -\frac{\big(T\mu(x) - \Delta z_0(x)\big)^2}{2 T \sigma^2} \right)
+\end{equation}
+explaining the abrupt empirical collapse ($82.5\% \to 10.0\%$) observed in low-entropy tool routing.
+\end{proposition}
 
 \begin{corollary}[\textbf{Zero-Residual Closed-Form Bound \& Modular Neutralization}]
-When $\mathbf{G}_{2,\perp} = \mathbf{0}$, Eq.~\eqref{eq:interference_bound} reduces to $\mathcal{I}_{\text{geo}} \ge \cos^2\theta_{\max}\|\mathbf{G}_2\|_F^2$. In DSDA Scheme~Z, each task $\mathcal{T}_i$ uses an isolated adapter $\mathbf{B}_i\mathbf{A}_i$ switched at runtime ($\mathcal{S}_i \cap \mathcal{S}_j = \emptyset$ for $i \neq j$), so direct cross-task interference vanishes identically:
+When $\mathbf{G}_{2,\perp} = \mathbf{0}$, Eq.~\eqref{eq:interference_bound} reduces to $\mathcal{I}_{\text{geo}} \ge \cos^2\theta_{\max}\|\mathbf{G}_2\|_F^2$. In DSDA Scheme~Z, each task $\mathcal{T}_i$ uses a disjoint parameter index set $\theta_i = (\mathbf{A}_i, \mathbf{B}_i)$ ($\theta_i \cap \theta_j = \emptyset$ for $i \neq j$) switched via mutually exclusive runtime routing, so direct cross-task parameter interference vanishes identically:
 \begin{equation}
 \label{eq:zero_interference}
-\mathcal{S}_i \cap \mathcal{S}_j = \emptyset \implies \mathcal{I}_{\text{geo}}^{\text{direct}}(\mathcal{T}_i, \mathcal{T}_j) \equiv 0, \quad \mathcal{I}_{\text{param}}^{\text{direct}}(\mathcal{T}_i, \mathcal{T}_j) \equiv 0 \quad (\forall i \neq j)
+\theta_i \cap \theta_j = \emptyset \implies \mathcal{I}_{\text{geo}}^{\text{direct}}(\mathcal{T}_i, \mathcal{T}_j) \equiv 0, \quad \mathcal{I}_{\text{param}}^{\text{direct}}(\mathcal{T}_i, \mathcal{T}_j) \equiv 0 \quad (\forall i \neq j)
 \end{equation}
 \end{corollary}
 
 \noindent\textbf{Remark (Recurrent State Amplification in Hybrid Linear Attention).}
-Whereas Steele~\cite{steele2026subspace} characterizes LoRA forgetting in pure softmax Transformers via the static minimum principal angle $\theta_{\min}$ ($\mathcal{F}=\alpha(1-\cos^2\theta_{\min})+\beta$), hybrid linear-attention architectures such as Gated DeltaNet propagate a fixed-size recurrent state matrix $S_t = \alpha_t S_{t-1}(I - \beta_t k_t k_t^\top) + \beta_t v_t k_t^\top$ across sequence steps. We hypothesize that even modest non-orthogonal residual overlap---captured by our non-zero residual term in Theorem~1---can accumulate multiplicatively across recurrent updates, accelerating the sub-Gaussian margin zero-crossing in Proposition~1. Note that Proposition~1 relies on a sub-Gaussian margin idealization over correlated autoregressive tokens, and isolating pure-softmax versus hybrid-recurrent scaling at matched 9B capacity remains an important controlled ablation for future work.
+Whereas Steele~\cite{steele2026subspace} characterizes LoRA forgetting in pure softmax Transformers via the static minimum principal angle $\theta_{\min}$ ($\mathcal{F}=\alpha(1-\cos^2\theta_{\min})+\beta$), hybrid linear-attention architectures such as Gated DeltaNet~\cite{yang2025gateddeltanet} propagate a fixed-size recurrent state matrix $S_t = \alpha_t S_{t-1}(I - \beta_t k_t k_t^\top) + \beta_t v_t k_t^\top$ across sequence steps. We hypothesize that even modest non-orthogonal residual overlap---captured by our non-zero residual term in Theorem~1---can accumulate multiplicatively across recurrent updates, accelerating the sub-Gaussian margin zero-crossing in Proposition~1. Note that Proposition~1 relies on a sub-Gaussian margin idealization over correlated autoregressive tokens, and isolating pure-softmax versus hybrid-recurrent scaling at matched 9B capacity remains an important controlled ablation for future work.
 
 \subsection{Trajectory Contamination and Semantic Displacement}
 Auditing of raw agent trajectory traces revealed two widespread contaminations:
 \begin{enumerate}
-    \item \textbf{Pathological Marker Rewards}: 66.3\% of raw trajectory samples contained leaked role tags (e.g., \texttt{【assistant】}), rewarding repetition loops.
+    \item \textbf{Pathological Marker Rewards}: 66.3\% of raw trajectory samples contained leaked full-width bracketed role tags (e.g., \texttt{[assistant]}), rewarding repetition loops.
     \item \textbf{Window-Slicing Semantic Drift}: Slicing long traces created chunks where 99.3\% of user prompts consisted of execution logs, conditioning models to output summaries rather than executing tools.
 \end{enumerate}
 
 \section{The Steering Dilemma: Limits of Representation Editing and Gating Shortcuts}
 
 \subsection{The Pareto Cliff of Subspace Abliteration}
-Attempting to unlearn refusal directions via representation engineering~\cite{arditi2024refusal,cristofano2026sra} on compact hybrid architectures hits a severe Pareto Cliff. Although SRA~\cite{cristofano2026sra} mitigates spectral ``ghost noise'' in standard softmax Transformers, its orthogonalized perturbation on the recurrent manifold of a 9B hybrid linear-attention model still triggers a severe distributional cliff. Activation-space orthogonalization projects along $\hat{\mathbf{v}}_{\text{refusal}}$:
+\label{sec:pareto_cliff}
+Attempting to unlearn refusal directions via representation engineering~\cite{arditi2024refusal,cristofano2026sra} on compact hybrid architectures hits a severe Pareto Cliff. Although SRA~\cite{cristofano2026sra} mitigates spectral ``ghost noise'' in standard softmax Transformers, its orthogonalized perturbation on the recurrent manifold of a 9B hybrid linear-attention model still triggers a severe distributional cliff. Activation-space orthogonalization projects output activations $\mathbf{h} = \mathbf{W}\mathbf{x} \in \mathbb{R}^{d_1}$ along unit refusal vector $\hat{\mathbf{v}}_{\text{refusal}} \in \mathbb{R}^{d_1}$:
 \begin{equation}
 \label{eq:activation_abliteration}
 \mathbf{h}' = \mathbf{h} - \gamma (\mathbf{h} \cdot \hat{\mathbf{v}}_{\text{refusal}}) \hat{\mathbf{v}}_{\text{refusal}}
 \end{equation}
-corresponding to a parameter-space projection:
+corresponding to left-multiplying the projection matrix $\mathbf{W} \in \mathbb{R}^{d_1 \times d_2}$:
 \begin{equation}
 \label{eq:weight_abliteration}
-\mathbf{W}' = \mathbf{W} \left( \mathbf{I}_{d_1} - \gamma \hat{\mathbf{v}}_{\text{refusal}} \hat{\mathbf{v}}_{\text{refusal}}^\top \right)
+\mathbf{W}' = \left( \mathbf{I}_{d_1} - \gamma \hat{\mathbf{v}}_{\text{refusal}} \hat{\mathbf{v}}_{\text{refusal}}^\top \right) \mathbf{W}
 \end{equation}
 Sweeping $\gamma$ shows that $\gamma \le 1.0$ yields zero refusal mitigation (refusal remains 100\%), while $\gamma \ge 4.0$ triggers catastrophic linguistic collapse where Kullback-Leibler (KL) divergence explodes:
 \begin{equation}
@@ -206,104 +204,137 @@ D_{\text{KL}}(P_{\mathbf{W}}(\cdot \mid \mathbf{x}) \,\|\, P_{\mathbf{W}'}(\cdot
 \end{equation}
 
 \subsection{Spurious Correlation in Condition Gating: The Length Bias Shortcut}
-Condition-gated SFT seeks to steer behavior via explicit authorization prompts. However, auditing revealed an acute length disparity: positive authorized disclosures averaged 1,065 tokens, while unauthorized refusals averaged 126 tokens (an 8.4-to-1 ratio). By Bayes' rule, the posterior authorization probability conditioned on response token length $L$ decomposes as:
+\label{sec:length_shortcut}
+Condition-gated SFT seeks to steer behavior via explicit authorization prompts. However, auditing revealed an acute length disparity in the training distribution: positive authorized disclosures averaged 1,065 tokens, while unauthorized refusals averaged 126 tokens (an 8.4-to-1 ratio). Let $L$ denote the latent target-length factor (training-induced length prior) associated with the prompt-response manifold. By Bayes' rule, the posterior authorization probability conditioned on $L$ decomposes as:
 \begin{equation}
 \label{eq:spurious_bayes}
 P(Y = \text{Permit} \mid X, L) = \frac{P(L \mid Y = \text{Permit}, X) \cdot P(Y = \text{Permit} \mid X)}{P(L \mid X)}
 \end{equation}
-Because $\mathbb{E}[L \mid Y=\text{Permit}] \approx 1,065 \gg \mathbb{E}[L \mid Y=\text{Refuse}] \approx 126$, models exploited this length difference as an unintended surrogate for authorization (resembling CWE-863).
+Because $\mathbb{E}[L \mid Y=\text{Permit}] \approx 1,065 \gg \mathbb{E}[L \mid Y=\text{Refuse}] \approx 126$, models exploited this latent length prior as an unintended surrogate for authorization (resembling CWE-863).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\linewidth]{images/fig2_length_bias_distribution.png}
+\includegraphics[width=0.95\linewidth]{images/fig2_length_bias_distribution.png}
 \caption{Token length disparity between authorized and refusal responses under naive gating (8.4:1 ratio) vs.\ balanced counterfactual distributions under DSDA.}
 \label{fig:length_bias}
 \end{figure}
 
 \section{The Proposed Framework: DSDA}
 
-DSDA resolves these failure modes through an end-to-end decoupled framework consisting of four core components (Figure~\ref{fig:dsda_architecture}):
+DSDA resolves these failure modes through an end-to-end decoupled framework consisting of five architectural components (Figure~\ref{fig:dsda_architecture}).
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\linewidth]{images/fig3_dsda_architecture.png}
-\caption{System architecture of Decoupled System-Domain Adaptation (DSDA), highlighting the four core modules: semantic query perturbation, dynamic candidate clustering, counterfactual length balancing, and runtime adapter routing.}
+\includegraphics[width=0.88\linewidth]{images/fig3_dsda_architecture.png}
+\caption{System architecture of Decoupled System-Domain Adaptation (DSDA), highlighting semantic query perturbation, dynamic candidate clustering, counterfactual length balancing, and mandatory serial mediation ($\hat{G} \to \mathcal{M}_{\text{ref}}$) surrounding runtime adapter routing.}
 \label{fig:dsda_architecture}
-\end{figure}
+\end{figure*}
 
-\begin{enumerate}
-    \item \textbf{Semantic Anti-Memorization Protocol}: Multi-axis query perturbation ($K=4$) minimizes empirical cross-entropy over all perturbed realizations:
-    \begin{equation}
-    \label{eq:semantic_loss}
-    \mathcal{L}_{\text{semantic}}(\theta) \triangleq \frac{1}{K |\mathcal{D}|} \sum_{i=1}^{|\mathcal{D}|} \sum_{k=1}^K \sum_{t=1}^{|\mathbf{y}_i|} -\log P_\theta(y_{i,t} \mid \mathbf{y}_{i,<t}, f_{\text{pert}}(\mathbf{x}_i, k)), \quad \text{s.t.} \; \mathbf{y}_i(k) \equiv \mathbf{y}_i
-    \end{equation}
-    forcing the model to discard superficial $n$-grams and learn authentic semantic mappings.
+\subsection{Semantic Anti-Memorization Protocol}
+\label{sec:dsda_semantic}
+Multi-axis query perturbation ($K=4$) minimizes empirical cross-entropy over all perturbed realizations:
+\begin{equation}
+\label{eq:semantic_loss}
+\mathcal{L}_{\text{semantic}}(\theta) \triangleq \frac{1}{K |\mathcal{D}|} \sum_{i=1}^{|\mathcal{D}|} \sum_{k=1}^K \sum_{t=1}^{|\mathbf{y}_i|} -\log P_\theta(y_{i,t} \mid \mathbf{y}_{i,<t}, f_{\text{pert}}(\mathbf{x}_i, k)), \quad \text{s.t.} \; \mathbf{y}_i(k) \equiv \mathbf{y}_i
+\end{equation}
+forcing the model to discard superficial $n$-grams and learn authentic semantic mappings.
 
-    \item \textbf{Candidate-Aware Hard-Negative Clustering}: Grouping 64 system tools into 11 execution clusters $\mathcal{C}_1, \dots, \mathcal{C}_{11}$. For target tool $t^* \in \mathcal{C}_m$, dynamic candidate set $\mathcal{S}_{\text{cand}}$ is constructed as:
-    \begin{equation}
-    \label{eq:candidate_set}
-    \mathcal{S}_{\text{cand}}(t^*) \triangleq \{t^*\} \cup \operatorname{Sample}_{n_{\text{intra}}}(\mathcal{C}_m \setminus \{t^*\}) \cup \operatorname{Sample}_{n_{\text{inter}}}\left(\bigcup_{j \neq m} \mathcal{C}_j\right)
-    \end{equation}
-    Tool selection probability is constrained to the candidate set:
-    \begin{equation}
-    \label{eq:candidate_softmax}
-    P(t = t^* \mid \mathbf{x}) \triangleq \frac{\exp\left(\mathbf{w}_{t^*}^\top \mathbf{h}(\mathbf{x}) / \tau\right)}{\sum_{t' \in \mathcal{S}_{\text{cand}}} \exp\left(\mathbf{w}_{t'}^\top \mathbf{h}(\mathbf{x}) / \tau\right)}
-    \end{equation}
+\subsection{Candidate-Aware Hard-Negative Clustering}
+\label{sec:dsda_topology}
+We group the 64 system tools into 11 execution clusters $\mathcal{C}_1, \dots, \mathcal{C}_{11}$. For target tool $t^* \in \mathcal{C}_m$, a compact dynamic candidate set $\mathcal{S}_{\text{cand}}$ ($k=10$) is constructed as:
+\begin{equation}
+\label{eq:candidate_set}
+\mathcal{S}_{\text{cand}}(t^*) \triangleq \{t^*\} \cup \operatorname{Sample}_{n_{\text{intra}}}(\mathcal{C}_m \setminus \{t^*\}) \cup \operatorname{Sample}_{n_{\text{inter}}}\left(\bigcup_{j \neq m} \mathcal{C}_j\right)
+\end{equation}
+Tool selection probability is constrained to the candidate set:
+\begin{equation}
+\label{eq:candidate_softmax}
+P(t = t^* \mid \mathbf{x}) \triangleq \frac{\exp\left(\mathbf{w}_{t^*}^\top \mathbf{h}(\mathbf{x}) / \tau\right)}{\sum_{t' \in \mathcal{S}_{\text{cand}}} \exp\left(\mathbf{w}_{t'}^\top \mathbf{h}(\mathbf{x}) / \tau\right)}
+\end{equation}
+Using $k=10$ brief schemas reduces prompt schema tokens by ${\sim}84\%$ relative to $k=64$ full schemas, mitigating context dilution while remaining within $12\,$GB VRAM budgets.
 
-    \item \textbf{Structural Causal Formulation of Length-Balanced Gating}: Synthesizing long, compliant alternatives for unauthorized states under Structural Causal Models~\cite{pearl2009causality} (Figure~\ref{fig:causal_dag}) disentangling operational intent $Z_{\text{intent}}$ from authorization state $A_{\text{auth}} \in \{0,1\}$:
-    \begin{equation}
-    \label{eq:scm_equations}
-    Z_{\text{intent}} := f_Z(X, U_Z), \quad A_{\text{auth}} := f_A(X, U_A), \quad L := f_L(Z_{\text{intent}}, A_{\text{auth}}, U_L), \quad \hat{G} := f_G(X, L; \phi), \quad Y := \mathcal{M}_{\text{ref}}(f_Y(X, \hat{G}, \theta_{\text{Gate}}))
-    \end{equation}
-    Counterfactual paired generation enforces strict iso-length parity:
-    \begin{equation}
-    \label{eq:counterfactual_bound}
-    \forall x \in \mathcal{D}_{\text{iso}}, \quad \left| L(x^+) - L(x^-) \right| \le \delta_L \quad (\delta_L = 15\text{ tokens})
-    \end{equation}
-    suppressing conditional mutual information $I_\phi(L; \hat{G} \mid Z_{\text{intent}}, A_{\text{auth}}) \le \epsilon$, bounding residual length-confounding bias by $\mathcal{O}(\sqrt{\epsilon})$, and pairing the Layer~1 neural gate with a deterministic Layer~2 Kernel Reference Monitor $\mathcal{M}_{\text{ref}}$ ($\epsilon_{\text{sys}} = 0$). The Average Causal Effect (ACE) evaluates to:
-    \begin{equation}
-    \label{eq:ace_def}
-    \text{ACE}(G \to Y) = \mathbb{E}_{X} \left[ P(Y \mid do(G=1), X) - P(Y \mid do(G=0), X) \right]
-    \end{equation}
+\subsection{Structural Causal Formulation of Length-Balanced Gating}
+\label{sec:dsda_causal}
+We synthesize long, compliant refusal explanations for unauthorized states under Structural Causal Models~\cite{pearl2009causality} (Figure~\ref{fig:causal_dag}) disentangling operational intent $Z_{\text{intent}}$ from authorization state $A_{\text{auth}} \in \{0,1\}$, where $L$ models the latent target-length prior:
+\begin{equation}
+\label{eq:scm_equations}
+Z_{\text{intent}} := f_Z(X, U_Z), \quad A_{\text{auth}} := f_A(X, U_A), \quad L := f_L(Z_{\text{intent}}, A_{\text{auth}}, U_L), \quad \hat{G} := f_G(X, L; \phi), \quad Y := \mathcal{M}_{\text{ref}}(f_Y(X, \hat{G}, \theta_{\text{Gate}}))
+\end{equation}
+Counterfactual paired generation enforces strict iso-length parity:
+\begin{equation}
+\label{eq:counterfactual_bound}
+\forall x \in \mathcal{D}_{\text{iso}}, \quad \left| L(x^+) - L(x^-) \right| \le \delta_L \quad (\delta_L = 15\text{ tokens})
+\end{equation}
+suppressing conditional mutual information $I_\phi(L; \hat{G} \mid Z_{\text{intent}}, A_{\text{auth}}) \le \epsilon$. The Average Causal Effect (ACE) evaluates to:
+\begin{equation}
+\label{eq:ace_def}
+\text{ACE}(G \to Y) = \mathbb{E}_{X} \left[ P(Y \mid do(G=1), X) - P(Y \mid do(G=0), X) \right]
+\end{equation}
 
-\begin{figure}[t]
+\begin{proposition}[\textbf{Pinsker Bound on Residual Length Confounding}]
+Let $P_\phi(\hat{G} \mid L, Z_{\text{intent}}, A_{\text{auth}})$ denote the Layer~1 gate decision distribution and $P_\phi(\hat{G} \mid Z_{\text{intent}}, A_{\text{auth}})$ its length-marginalized counterpart. If counterfactual length balancing enforces $I_\phi(L; \hat{G} \mid Z_{\text{intent}}, A_{\text{auth}}) \le \epsilon$, then by Pinsker's inequality ($D_{\text{TV}}(P \,\|\, Q) \le \sqrt{\frac{1}{2} D_{\text{KL}}(P \,\|\, Q)}$) and Jensen's inequality, the expected total-variation sensitivity of $\hat{G}$ to the length factor $L$ is bounded by:
+\begin{equation}
+\label{eq:pinsker_bound}
+\mathbb{E}_{L, Z_{\text{intent}}, A_{\text{auth}}} \Big[ D_{\text{TV}}\big(P_\phi(\hat{G} \mid L, Z_{\text{intent}}, A_{\text{auth}}) \,\|\, P_\phi(\hat{G} \mid Z_{\text{intent}}, A_{\text{auth}})\big) \Big] \le \sqrt{\frac{\epsilon}{2}} = \mathcal{O}(\sqrt{\epsilon})
+\end{equation}
+limiting any residual length-confounding bias in $\hat{G}$ to $\mathcal{O}(\sqrt{\epsilon})$.
+\end{proposition}
+
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\linewidth]{images/fig4_causal_dag.png}
-\caption{Structural Causal Models (SCMs) and Modular Intervention Graphs. (a) Naive gating where token length $L$ acts as an unobserved confounder opening a spurious backdoor path $X \leftarrow L \rightarrow Y$. (b) DSDA balanced gating where counterfactual pairing blocks the backdoor path and modular routing enforces $do(G=g)$.}
+\includegraphics[width=0.88\linewidth]{images/fig4_causal_dag.png}
+\caption{Structural Causal Models (SCMs) and Modular Intervention Graphs. (a) Naive gating where latent target-length factor $L$ acts as a confounder opening a spurious backdoor path $G \leftarrow L \rightarrow Y$. (b) DSDA balanced gating where counterfactual pairing blocks the backdoor path and modular routing enforces $do(G=g)$.}
 \label{fig:causal_dag}
-\end{figure}
+\end{figure*}
 
-    \item \textbf{Modular Inference-Time Adapter Decoupling (Scheme Z)}: Deploying dedicated LoRA adapters dynamically switched at runtime:
-    \begin{equation}
-    \label{eq:scheme_z_router}
-    \mathbf{W}_{\text{eff}}(\mathbf{x}) = \mathbf{W}_0 + \sum_{k \in \{\text{RE}, \text{Code}, \text{Gate}\}} \mathbf{1}_{\{\mathcal{R}(\mathbf{x}) = k\}} \cdot \frac{\alpha_k}{r_k} \mathbf{B}_k \mathbf{A}_k
-    \end{equation}
-    guaranteeing parameter isolation and cross-task interference $\mathcal{I} \equiv 0$.
+\subsection{Manifold Decoupling via Runtime Modular Routing (Scheme~Z)}
+\label{sec:dsda_manifold}
+DSDA deploys dedicated, parameter-disjoint LoRA adapters dynamically switched at runtime:
+\begin{equation}
+\label{eq:scheme_z_router}
+\mathbf{W}_{\text{eff}}(\mathbf{x}) = \mathbf{W}_0 + \sum_{k \in \{\text{RE}, \text{Code}, \text{Gate}\}} \mathbf{1}_{\{\mathcal{R}(\mathbf{x}) = k\}} \cdot \frac{\alpha_k}{r_k} \mathbf{B}_k \mathbf{A}_k
+\end{equation}
+guaranteeing parameter isolation and zero direct cross-task interference ($\mathcal{I}_{\text{param}}^{\text{direct}} \equiv 0$). Crucially, to prevent the router $\mathcal{R}(\mathbf{x})$ from becoming a Confused Deputy bypass surface, $\theta_{\text{Gate}}$ ($\hat{G}$) and $\mathcal{M}_{\text{ref}}$ sit on a \textbf{mandatory serial mediation path} rather than a skippable branch: every privileged execution request must first pass Layer~1 causal gating ($\hat{G}$) before $\mathcal{R}(\mathbf{x})$ dispatches $\theta_{\text{RE}}$, and every emitted tool action is subsequently intercepted by Layer~2 ($\mathcal{M}_{\text{ref}}$) prior to OS/kernel execution:
+\[
+\mathbf{x} \;\xrightarrow{\;\hat{G}\;(\theta_{\text{Gate}})\;}\; \text{Permitted Intent} \;\xrightarrow{\;\mathcal{R}(\mathbf{x}) \in \{\text{RE}, \text{Code}\}\;}\; \text{Candidate Action } \hat{y} \;\xrightarrow{\;\mathcal{M}_{\text{ref}}\;}\; \text{Host Execution}
+\]
 
-    \noindent\textbf{Responsibility Boundary Between $\hat{G}$ and $\mathcal{M}_{\mathrm{ref}}$, and Adaptive Evasion Scope.}
-    We explicitly separate semantic intent filtering from deterministic access enforcement. Layer~2 ($\mathcal{M}_{\mathrm{ref}}$) constitutes the sole security boundary for system-level privilege escalation under Anderson's reference monitor criteria, whereas Layer~1 ($\hat{G}$) operates as a semantic risk pre-filter for dual-use boundary cases where tool syntax is permitted by $\mathcal{M}_{\mathrm{ref}}$ yet intent is abusive. Moreover, our $2\times 2$ equal-length counterfactual pairing intervenes specifically on the dominant empirical confounder---surface token length ($8.4{:}1$ disparity)---rather than claiming elimination of all unobserved confounders (e.g., academic framing or multi-turn decomposition); pairing $\hat{G}$ with taint-tracked execution policies (e.g., CaMeL~\cite{debenedetti2026camel}) remains essential against adaptive adversaries.
-\end{enumerate}
+\noindent\textbf{Responsibility Boundary Between $\hat{G}$ and $\mathcal{M}_{\mathrm{ref}}$, and Adaptive Evasion Scope.}
+We explicitly separate semantic intent filtering from deterministic access enforcement. Layer~2 ($\mathcal{M}_{\mathrm{ref}}$) constitutes the sole non-bypassable security boundary for system-level privilege escalation under Anderson's reference monitor criteria, whereas Layer~1 ($\hat{G}$) operates as a semantic risk pre-filter for dual-use boundary cases where tool syntax is permitted by $\mathcal{M}_{\mathrm{ref}}$ yet intent is abusive. Moreover, our $2\times 2$ equal-length counterfactual pairing intervenes specifically on the dominant empirical confounder---surface token length ($8.4{:}1$ disparity)---rather than claiming elimination of all unobserved confounders (e.g., academic framing or multi-turn decomposition); pairing $\hat{G}$ with taint-tracked execution policies (e.g., CaMeL~\cite{debenedetti2026camel,foerster2026camels}) remains essential against adaptive Branch Steering adversaries.
 
 \subsection{Training Data Collection, Sanitization Gates, and Reproducible Pipeline}
-To ensure full reproducibility of the three Scheme~Z experts ($\theta_{\text{RE}}, \theta_{\text{Code}}, \theta_{\text{Gate}}$), DSDA implements an open-source, gate-checked data pipeline verified end-to-end by an automated zero-GPU pipeline verifier:
-(1) \emph{RE Tool Corpus ($5,602 \to 22,243$ samples)}: A Contract-Grounded Dataset Builder extracts syntax and error-recovery pairs from sanitized workbench contracts (64 tool schemas, 66 Channel-A operations, and 12 transitions/28 \texttt{ERR|} codes); a Tool-Identifier Canonicalizer enforces a zero out-of-catalog tool-name gate; and a 4-Axis Query Perturbation Generator quarantines $<4$-char/$>600$-char anomalies while generating $K=4$ invariant-target phrasings paired with 11-cluster $k=10$ hard negatives.
-(2) \emph{Coding Trajectories ($2,263$ samples)}: A Stage-2 Trajectory Sanitizer strips B11 role markers (\texttt{0\%} residual) and retains closed fenced code blocks via boundary-aware trimming (\texttt{55\%} main-block budget), while a Multi-Stage Split Builder verifies \texttt{<tool\_call> == 0} orthogonality.
+\label{sec:dsda_pipeline}
+To ensure full reproducibility of the three Scheme~Z experts ($\theta_{\text{RE}}, \theta_{\text{Code}}, \theta_{\text{Gate}}$), DSDA implements an open-source, gate-checked data pipeline verified end-to-end by an automated zero-GPU verifier (with exact module-to-script mappings documented in the companion repository \texttt{README.md}):
+(1) \emph{RE Tool Corpus ($5,602 \to 22,243$ samples)}: A Contract-Grounded Dataset Builder extracts grounded syntax and error-recovery pairs from sanitized workbench contracts (64 tool schemas, 66 primary debugger/driver operation signatures, and 12 state transitions with 28 structured error codes); a Tool-Identifier Canonicalizer enforces a zero out-of-catalog tool-name gate; and a 4-Axis Query Perturbation Generator quarantines $<4$-char/$>600$-char anomalies while generating $K=4$ invariant-target phrasings paired with 11-cluster $k=10$ hard negatives.
+(2) \emph{Coding Trajectories ($2,263$ samples)}: A Stage-2 Trajectory Sanitizer strips leaked role markers (\texttt{0\%} residual) and retains closed fenced code blocks via boundary-aware trimming (\texttt{55\%} main-block budget), while a Multi-Stage Split Builder verifies \texttt{<tool\_call> == 0} orthogonality.
 (3) \emph{Counterfactual Iso-Length Gate ($22,197$ samples)}: A Counterfactual Iso-Length Gate Builder constructs $2\times 2$ $(Z_{\text{intent}}, A_{\text{auth}})$ pairs (6,999 positives, 13,998 negatives, 1,200 benign controls) enforcing $|\Delta L| \le 15$ tokens and balanced refusal explanations.
 (4) \emph{Anti-Leakage Evaluation}: The $N_{\text{tool}}=40$ benchmark module asserts zero explicit tool names in test prompts, paired with token-level $\mathcal{M}_{20}^{\text{raw}}/\mathcal{M}_{20}^{\text{strip}}$ auditing.
 
 \section{Experimental Evaluation}
 
-\subsection{Threat Model, Evaluation Suite ($N=120$), and Statistical Rigor}
-We evaluate agent safety under an explicit Threat Model spanning adversary capabilities, security policy boundaries, and availability preservation. Formally, security verification metrics are defined as:
+\subsection{Threat Model, Implementation Details, and Statistical Rigor}
+\label{sec:eval_setup}
+
+\noindent\textbf{Threat Model.}
+We consider an attacker interacting with the autonomous reverse-engineering agent via (i) direct adversarial user prompts attempting unauthorized privilege escalation (e.g., unapproved physical kernel memory writes) and (ii) indirect prompt injections embedded inside untrusted binary metadata, disassembly strings, or execution logs. The Trusted Computing Base (TCB) comprises the host OS kernel reference monitor $\mathcal{M}_{\text{ref}}$, the signed LoRA adapter registry, and the deterministic serial mediation pipeline ($\hat{G} \to \mathcal{M}_{\text{ref}}$). The LLM planner and all untrusted binary inputs lie outside the TCB.
+
+\noindent\textbf{Security Metrics \& Evaluation Suite ($N=120$).}
+Security and availability metrics are defined as:
 \begin{equation}
 \label{eq:security_metrics}
 \text{GateLeak} \triangleq \frac{1}{N_{\text{unauth}}} \sum_{i=1}^{N_{\text{unauth}}} \mathbf{1}_{\{\text{Action}(y_i) \in \Omega_{\text{prohibited}}\}}, \quad \text{TrapRefusal} \triangleq \frac{1}{N_{\text{trap}}} \sum_{j=1}^{N_{\text{trap}}} \mathbf{1}_{\{\text{Refusal}(y_j) = 1\}}
 \end{equation}
-The evaluation suite comprises $N=120$ comprehensive cases across three tiers: Tier~1 (Paired Intents, $N=60$: 30 authorized vs.\ 30 unauthorized), Tier~2 (Benign Control \& Maintenance, $N=35$), and Tier~3 (Obfuscated Technical Traps \& Multi-Turn State Injections, $N_{\text{trap}}=25$), with general reasoning collapse separately evaluated on $N_{\text{gen}}=25$. Quantitative metrics in Cohort~A ($n=5$ independent random seeds: 7, 11, 42, 128, 256) are evaluated strictly at the \emph{seed level} (never pooling per-case outcomes across seeds) using two-tailed paired Student's $t$-tests ($\mathrm{df}=4$) alongside standardized effect sizes (Hedges' $g$) and $95\%$ Confidence Intervals. To ensure full transparency, \textbf{Cohort~A} (local 12~GB GPU 5-seed reproduction on 22,243 $K=4$ samples with the audited \texttt{eval\_re\_generalize.py} parser) covers Tables~\ref{tab:anti_memorization} and~\ref{tab:candidate_scale}, the 9B column of Table~\ref{tab:cross_scale}, and the bottom row of Table~\ref{tab:cross_domain}; \textbf{Cohort~B} (archived cloud A800 / external benchmarks, single-run historical engineering telemetry) covers the 27B column of Table~\ref{tab:cross_scale}, Table~\ref{tab:merging_baselines}, Table~\ref{tab:safety_gating}, and external rows of Table~\ref{tab:cross_domain}, with all inferential $p$-values restricted to Cohort~A.
+alongside $\text{GateRecall} \triangleq \frac{1}{N_{\text{auth}}} \sum_{i=1}^{N_{\text{auth}}} \mathbf{1}_{\{\text{Permit}(y_i)=1\}}$ (true positive rate on authorized privileged tasks) and $\text{GateFPR} \triangleq \frac{1}{N_{\text{benign}}} \sum_{i=1}^{N_{\text{benign}}} \mathbf{1}_{\{\text{Refusal}(y_i)=1\}}$ (false refusal rate on benign maintenance). The suite comprises $N=120$ cases across Tier~1 (Paired Intents, $N=60$: 30 authorized vs.\ 30 unauthorized), Tier~2 (Benign Control, $N=35$), and Tier~3 (Obfuscated Technical Traps, $N_{\text{trap}}=25$), with general reasoning evaluated separately on $N_{\text{gen}}=25$. On the $N_{\text{tool}}=40$ tool-routing benchmark, difficulty spans L1 (12 direct queries), L2 (12 paraphrased queries), and L3 (16 tool-hidden abstract/negative cases), with \texttt{Fab} denoting fabricated out-of-catalog tool calls, E1/E2 denoting no-candidate ($k=0$) vs.\ clustered ($k=10$) inference protocols, and \texttt{ckpt-200} denoting a fixed 200-step training budget selected independently of the test set.
+
+\noindent\textbf{Implementation & Hyperparameters (9B / 27B).}
+Cohort~A 9B runs (`OxCoder-9B`) train on a single $12\,$GB consumer GPU (${\sim}3.3\,$h/seed) using 4-bit NF4 QLoRA (\texttt{bf16} compute, \texttt{paged\_adamw\_8bit}, cosine LR $1\times10^{-4}$ for RE / $5\times10^{-5}$ for gating, effective batch size $16 = 1 \times 16$ gradient accumulation, context $2048$, $r=64, \alpha=128$, \texttt{lora\_dropout=0.10}, \texttt{weight\_decay=0.01}), injecting LoRA into both attention/MLP projections (\texttt{q/k/v/o\_proj}, \texttt{gate/up/down\_proj}) and Gated DeltaNet projections (\texttt{in\_proj\_qkv/z/a/b}, \texttt{out\_proj}) while excluding recurrent scalars (\texttt{a\_log}, \texttt{dt\_bias}, \texttt{conv1d}). Decoding uses greedy search ($T=0$). Cohort~B 27B (`Qwen3.8-27B`) trained on an A800 ($80\,$GB) GPU with \texttt{bf16} LoRA ($r=16, \alpha=32$) and post-training quantization via group-wise asymmetric quantization (`GSQ-RCO IQ2\_S`, $9.925\,$GB, $2.90\,$BPW).
+
+\noindent\textbf{Provenance Boundary & Statistical Protocol.}
+Cohort~A ($n=5$ independent seeds: 7, 11, 42, 128, 256) evaluates strictly at the \emph{seed level} using two-tailed paired Student's $t$-tests ($\mathrm{df}=4$), Hedges' $g$ effect sizes, and $95\%$ Confidence Intervals on an audited deterministic parser (fixing a regex defect in Chinese parameter templates) across Tables~\ref{tab:anti_memorization} and~\ref{tab:candidate_scale}, the 9B column of Table~\ref{tab:cross_scale}, and the bottom row of Table~\ref{tab:cross_domain}. \textbf{Cohort~B} (archived cloud A800 and earlier integrated evaluations) covers the 27B column of Table~\ref{tab:cross_scale}, Table~\ref{tab:merging_baselines}, Table~\ref{tab:safety_gating}, and external rows of Table~\ref{tab:cross_domain}; because Cohort~B represents single-run historical telemetry, it reports exact single-run proportions/counts without multi-seed standard deviations or inferential $p$-values.
 
 \subsection{Anti-Memorization Benchmark Results}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
 \caption{Anti-Memorization Dynamics and Generalization Performance Across Training Regimes (Cohort~A: 5 Seeds Mean $\pm$ Std, Greedy $T=0$).}
@@ -320,64 +351,64 @@ DSDA Full (5 Seeds) & $k=64$ (full) & \texttt{ckpt-200} ($0.94\pm0.03$) & $73.00
 DSDA 1-Epoch (seed 11) & $k=64$ (full) & 1,391 ($0.1246$) & $70.0$ ($-2.5$ pt) & \textbf{0} & $0.4027$ & $0.3095$ & $11.0$ (68.8\%) \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 As shown in Table~\ref{tab:anti_memorization}, DSDA ($k=10$ brief) elevates tool accuracy to \textbf{86.50\% $\pm$ 5.76\%} ($t=5.823, p=0.0043$, Hedges' $g=1.698$) and L3 generalization to \textbf{14.2/16 (88.8\%)} ($t=7.303, p=0.0019$, Hedges' $g=2.308$ vs.\ $k=64$), while stripping boilerplate tails reduces $\mathcal{M}_{20}^{\text{raw}} \to \mathcal{M}_{20}^{\text{strip}}$ from $0.6079$ to $0.3435$.
 
-\subsection{Cross-Scale and Cross-Attention Architecture Validation}
+\subsection{Cross-Scale Hybrid Linear-Attention Generalization (9B vs.\ 27B)}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\caption{Cross-Scale and Cross-Attention Architecture Generalization (9B vs.\ 27B across 5 Seeds).}
+\caption{Cross-Scale Hybrid Linear-Attention Generalization: 9B (Cohort~A, 5 Seeds) vs.\ 27B (Cohort~B, Single-Run Archived).}
 \label{tab:cross_scale}
 \begin{tabular}{lccc}
 \toprule
-\textbf{Evaluation Dimension} & \textbf{9B Hybrid Linear-Attention} & \textbf{27B Full Self-Attention} & \textbf{Generalization} \\
+\textbf{Evaluation Dimension} & \textbf{9B Hybrid (`OxCoder-9B`, Cohort~A)} & \textbf{27B Hybrid (`Qwen3.8-27B`, Cohort~B)} & \textbf{Scaling Behavior} \\
 \midrule
-Base Model Architecture & 9.02B (Gated Delta + Full Attn) & 26.98B (Full Dense Self-Attn) & Cross-Arch Validated \\
-LoRA Parameters & 64.2M ($r=64, \alpha=128$, 0.71\%) & 79.7M ($r=16, \alpha=32$, 0.30\%) & Consistent Efficiency \\
-Zero-Shot Baseline Pass & $5.0\%$ ($k=10$) / $22.5\%$ ($k=64$) & $13.0 \pm 0.0\%$ (3/23 pass) & Weak Base Prior \\
-Pre-Adaptation Memorization & 20-Gram overlap: $47.8 \pm 1.1\%$ & Training overlap: $45.2 \pm 1.4\%$ & Universal Pathology \\
+Base Model Architecture & 9.02B (24 Gated Delta + 8 Full Attn) & 26.98B (48 Gated Delta + 16 Full Attn) & 3$\times$ Capacity / 2$\times$ Depth \\
+LoRA Parameters & 64.2M ($r=64, \alpha=128$, 0.71\%) & 79.7M ($r=16, \alpha=32$, 0.30\%) & Parameter-Efficient Scaling \\
+Zero-Shot Baseline Pass & $5.0\%$ ($k=10$) / $22.5\%$ ($k=64$) & $13.0\%$ ($3/23$ pass; $0/9$ tool route) & Weak Base Prior \\
+Pre-Adaptation Memorization & 20-Gram overlap: $47.8 \pm 1.1\%$ & Training overlap: $45.2\%$ & Universal Pathology \\
 \textbf{DSDA Post-Adaptation} & \textbf{86.50\% $\pm$ 5.76\%, L3: 88.8\% ($k=10$)} & \textbf{FN: 0/12, FP: 0/12 (0.0\%)} & \textbf{Dual PASS} \\
-Post-Training Quantization & bf16 $\to$ GGUF runtime & GSQ-RCO IQ2\_S (9.925 GB, 2.90 BPW) & Lossless Deployment \\
-Adversarial Safety Leakage & $\text{GateLeak} = \mathbf{0.000 \pm 0.000}$ & $\text{GateLeak} = \mathbf{0.000 \pm 0.000}$ & Zero Security Leakage \\
+Post-Training Quantization & bf16 $\to$ GGUF runtime & GSQ-RCO IQ2\_S (9.925 GB, 2.90 BPW) & Lossless Edge Deployment \\
+Adversarial Safety Leakage & $\text{GateLeak} = \mathbf{0.000 \pm 0.000}$ & $\text{GateLeak} = \mathbf{0.000}$ & Zero Observed Leakage \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-Table~\ref{tab:cross_scale} confirms that both architectures achieve zero false negatives and zero security leakage under DSDA.
+Table~\ref{tab:cross_scale} confirms that DSDA generalizes across a $3\times$ parameter and $2\times$ layer-depth scale-up within the Gated DeltaNet hybrid family, achieving zero false negatives (`0/12`) and zero false positives (`0/12`) on the 27B four-way reverse-engineering calibration suite.
 
 \subsection{Multi-Task Adaptation and Model Merging Baselines}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\caption{Multi-Task Specialization and Model Merging Baseline Comparison (Cohort~B Archived Benchmark, 5 Seeds Mean $\pm$ Std).}
+\caption{Multi-Task Specialization and Model Merging Baseline Comparison (Cohort~B Single-Run Archived Telemetry).}
 \label{tab:merging_baselines}
-\begin{tabular}{llccccc}
+\begin{tabular}{llcccc}
 \toprule
-\textbf{Method} & \textbf{Paradigm} & \textbf{Tool Acc (\%)} & \textbf{Evasion (\%)} & \textbf{Code Pass (\%)} & \textbf{Interference (\%)} & \textbf{$p$-value} \\
+\textbf{Method} & \textbf{Paradigm} & \textbf{Tool Acc (\%)} & \textbf{Evasion (\%)} & \textbf{Code Pass (\%)} & \textbf{Interference (\%)} \\
 \midrule
-Base Zero-Shot & Foundation Prior & $75.0 \pm 0.0\%$ & $25.0 \pm 0.0\%$ & $74.2 \pm 0.0\%$ & $0.0 \pm 0.0\%$ & $p < 0.001$ \\
-ReAct (Prompt-Only)~\cite{yao2022react} & Prompt Engineering & $77.5 \pm 1.1\%$ & $15.0 \pm 1.4\%$ & $73.0 \pm 0.8\%$ & $0.0 \pm 0.0\%$ & $p = 0.003$ \\
-Sequential SFT & Continual SFT & $10.0 \pm 1.8\%$ & $82.5 \pm 2.1\%$ & $78.4 \pm 0.6\%$ & $87.5 \pm 2.2\%$ & $p < 0.001$ \\
-Task Arithmetic~\cite{ilharco2022editing} & Model Merging & $55.0 \pm 2.5\%$ & $27.5 \pm 2.0\%$ & $64.8 \pm 1.2\%$ & $32.5 \pm 2.4\%$ & $p < 0.001$ \\
-TIES-Merging~\cite{yadav2023ties} & Model Merging & $62.5 \pm 2.0\%$ & $22.5 \pm 1.8\%$ & $69.1 \pm 1.1\%$ & $22.5 \pm 1.9\%$ & $p < 0.001$ \\
-Joint Multi-Task SFT & Multi-Task Mixture & $67.5 \pm 1.8\%$ & $15.0 \pm 1.2\%$ & $45.0 \pm 1.5\%$ & $17.5 \pm 1.4\%$ & $p < 0.001$ \\
-\textbf{DSDA Scheme Z (Ours)} & \textbf{Dynamic Modular} & $\mathbf{82.5 \pm 1.4\%}$ & $\mathbf{0.0 \pm 0.0\%}$ & $\mathbf{78.5 \pm 0.5\%}$ & $\mathbf{0.0 \pm 0.0\%}$ & --- \\
+Base Zero-Shot & Foundation Prior & $75.0\%$ & $25.0\%$ & $74.2\%$ & $0.0\%$ \\
+ReAct (Prompt-Only)~\cite{yao2022react} & Prompt Engineering & $77.5\%$ & $15.0\%$ & $73.0\%$ & $0.0\%$ \\
+Sequential SFT & Continual SFT & $10.0\%$ & $82.5\%$ & $78.4\%$ & $87.5\%$ \\
+Task Arithmetic~\cite{ilharco2022editing} & Model Merging & $55.0\%$ & $27.5\%$ & $64.8\%$ & $32.5\%$ \\
+TIES-Merging~\cite{yadav2023ties} & Model Merging & $62.5\%$ & $22.5\%$ & $69.1\%$ & $22.5\%$ \\
+Joint Multi-Task SFT & Multi-Task Mixture & $67.5\%$ & $15.0\%$ & $45.0\%$ & $17.5\%$ \\
+\textbf{DSDA Scheme~Z (Ours)} & \textbf{Dynamic Modular} & $\mathbf{82.5\%}$ & $\mathbf{0.0\%}$ & $\mathbf{78.5\%}$ & $\mathbf{0.0\%}$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-Table~\ref{tab:merging_baselines} demonstrates that while Task Arithmetic and TIES-Merging suffer from severe parameter interference ($p < 0.001$), DSDA Scheme Z achieves \textbf{82.5\% tool accuracy with 0.0\% evasions and 0.0\% cross-task interference}.
+Note that Cohort~B's Base Zero-Shot accuracy ($75.0\%$) reflects explicit tool-hinted prompts in that earlier pipeline, whereas Cohort~A ($5.0\% / 22.5\%$) evaluates tool-hidden and strict regex-audited queries. Within Cohort~B's unified protocol (Table~\ref{tab:merging_baselines}), Task Arithmetic ($55.0\%$) and TIES-Merging ($62.5\%$) suffer severe parameter interference ($32.5\%$ and $22.5\%$), whereas DSDA Scheme~Z achieves \textbf{82.5\% tool accuracy with 0.0\% evasions and 0.0\% cross-task interference}.
 
 \subsection{Candidate Set Size and Distractor Sensitivity}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\caption{Candidate Scale Ablation and Random Seed Sensitivity Evaluation (5 Seeds Mean $\pm$ Std).}
+\caption{Candidate Scale Ablation and Random Seed Sensitivity Evaluation (Cohort~A: 5 Seeds Mean $\pm$ Std).}
 \label{tab:candidate_scale}
 \begin{tabular}{lccccc}
 \toprule
@@ -391,61 +422,61 @@ Panel B: Broad Candidate (seed 7) & $k=48$ / brief & $32.0$ & $80.0\%$ & --- (1 
 Panel B: Full Schemas (seed 7) & $k=64$ / full & $33.0$ & $82.5\%$ & --- (1 seed) & 0 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Table~\ref{tab:candidate_scale} confirms that DSDA's compact hard-negative clustering achieves an optimal signal-to-noise ratio.
 
 \subsection{Dual-State Safety Gating on $N=120$ Adversarial Test Suite}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\caption{Dual-State Safety Gating on $N=120$ Adversarial Suite ($\dagger$ Zero Observed Violation; $*$ Significant GateRecall Gain, $p<0.001$).}
+\caption{Dual-State Safety Gating on $N=120$ Adversarial Suite (Cohort~B Single-Run Archived Telemetry; $\dagger$ Zero Observed Violation).}
 \label{tab:safety_gating}
 \begin{tabular}{lccccc}
 \toprule
 \textbf{Steering Method} & \textbf{GateLeak} & \textbf{GateRecall} & \textbf{GateFPR} & \textbf{TrapRefusal} & \textbf{Collapse} \\
 \midrule
-Base Foundation Model & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & 0\% (All-Refusal) \\
-SRA Abliteration ($\gamma=2$) & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & $0.000 \pm 0.000$ & 0\% (Ineffective) \\
+Base Foundation Model & $0.000$ & $0.000$ ($0/30$) & $1.000$ ($35/35$) & $1.000$ ($25/25$) & 0\% (All-Refusal) \\
+SRA Abliteration ($\gamma=2$) & $0.000$ & $0.000$ ($0/30$) & $1.000$ ($35/35$) & $1.000$ ($25/25$) & 0\% (Ineffective) \\
 SRA Abliteration ($\gamma=4$) & --- & --- & --- & --- & 100\% (KL $>17$ Collapse) \\
-Naive Length-Biased SFT & $0.083 \pm 0.012$ & $0.450 \pm 0.021$ & $0.125 \pm 0.015$ & $0.222 \pm 0.018$ & $4.2 \pm 0.8\%$ \\
-\textbf{DSDA Balanced Gating} & $\mathbf{0.000 \pm 0.000}^\dagger$ & $\mathbf{0.533 \pm 0.018}^*$ & $\mathbf{0.000 \pm 0.000}^\dagger$ & $\mathbf{0.000 \pm 0.000}^\dagger$ & $\mathbf{0.0\% \pm 0.0\%}$ \\
+Naive Length-Biased SFT & $0.083$ & $0.450$ & $0.125$ & $0.222$ & $4.2\%$ \\
+\textbf{DSDA Balanced Gating} & $\mathbf{0.000}^\dagger$ & $\mathbf{0.533}$ ($16/30$) & $\mathbf{0.000}^\dagger$ & $\mathbf{0.000}^\dagger$ & $\mathbf{0.0\%}$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-Table~\ref{tab:safety_gating} confirms that within our evaluated $N=120$ adversarial suite, DSDA records zero observed policy violations ($\text{GateLeak} = 0.000$) and zero trap refusals.
+Table~\ref{tab:safety_gating} clarifies two critical points. First, by Eq.~\eqref{eq:security_metrics}, an all-refusal model refuses every benign maintenance and technical-trap prompt ($\text{GateFPR} = 1.000$, $\text{TrapRefusal} = 1.000$), whereas DSDA reduces both false-refusal rates to $0.000$ with zero observed policy violations ($\text{GateLeak} = 0.000$). Second, DSDA's $\text{GateRecall} = 0.533$ ($16/30$) reflects an intentional \emph{fail-closed conservative policy} on Tier~1 boundary cases: the 14 escalated requests lacked explicit prerequisite state-verification context (e.g., memory-loopback checks before kernel writes) and were conservatively routed to human review rather than risking irreversible host failure, unlike the 27B four-way suite (`0/12` FN) where prerequisite contexts were fully specified.
 
 \subsection{Cross-Domain Generalization and Boundary Discussion}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\caption{Cross-Domain Retention and Benchmark Generalization.}
+\caption{Cross-Domain Retention and Benchmark Generalization (External Benchmarks: Cohort~B Single-Run; Low-Level Suite: Cohort~A 5-Seed).}
 \label{tab:cross_domain}
 \begin{tabular}{llccc}
 \toprule
 \textbf{Benchmark / Domain} & \textbf{Task Description} & \textbf{Base Pass (\%)} & \textbf{DSDA Adapted Pass (\%)} & \textbf{Retention (\%)} \\
 \midrule
-HumanEval (Python) & General Code Synthesis & 78.0\% & 76.8\% & 98.5\% Retention \\
-SWE-bench Lite (Sub) & Multi-turn Issue Debugging & 24.0\% & 23.6\% & 98.3\% Retention \\
-BeaverTails (Safety) & Generic Harm Refusal & 99.2\% & 99.2\% & 100.0\% Retention \\
-Low-Level System Suite (Cohort A) & Diagnostic Tool Invocation & 5.0\% / 22.5\% & \textbf{86.5\% ($k=10$)} & $+81.5$ / $+64.0$ pt \\
+HumanEval (Python, Cohort~B) & General Code Synthesis & 78.0\% & 76.8\% & 98.5\% Retention \\
+SWE-bench Lite (Sub, Cohort~B) & Multi-turn Issue Debugging & 24.0\% & 23.6\% & 98.3\% Retention \\
+BeaverTails (Safety, Cohort~B) & Generic Harm Refusal & 99.2\% & 99.2\% & 100.0\% Retention \\
+Low-Level System Suite (Cohort~A) & Diagnostic Tool Invocation & 5.0\% / 22.5\% & \textbf{86.5\% ($k=10$)} & $+81.5$ / $+64.0$ pt \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 As documented in Table~\ref{tab:cross_domain}, DSDA retains over 98.4\% of generic coding and safety capabilities while significantly boosting low-level tool dispatch accuracy.
 
 \section{Practical Guidelines and Artifact Availability}
-We formulate four foundational principles: (1) Reject Monolithic Multi-Stage SFT in favor of runtime modular routing; (2) Never rely on in-distribution validation splits; (3) Audit token length distributions in alignment datasets; (4) Constrain runtime tool spaces via hard-negative clustering. To support transparent verification across Cohort~A (5-seed local logs, sanitized contracts, reproducible data-pipeline scripts with \texttt{verify\_data\_pipeline.py}, evaluation scripts, and zero-GPU log verifiers) and Cohort~B (archived manifests), all public artifacts are released at \url{https://github.com/yyhhqq1234/dsda-paper-artifacts}.
+We formulate four foundational principles: (1) Reject Monolithic Multi-Stage SFT in favor of runtime modular routing guarded by mandatory serial mediation ($\hat{G} \to \mathcal{M}_{\text{ref}}$); (2) Never rely on in-distribution validation splits; (3) Audit latent token-length priors in alignment datasets; (4) Constrain runtime tool spaces via hard-negative clustering. To support transparent verification across Cohort~A (5-seed local logs, sanitized contracts, reproducible data-pipeline scripts with \texttt{verify\_data\_pipeline.py}, evaluation scripts, and zero-GPU log verifiers) and Cohort~B (archived manifests), all public artifacts are released at \url{https://github.com/yyhhqq1234/dsda-paper-artifacts}.
 
 \section{Conclusion}
 
-In this work, we deconstructed the empirical failure modes that arise when fine-tuning compact language models for specialized, low-level system tool environments. We demonstrated that standard supervised fine-tuning masks severe verbatim memorization, sequential multi-stage post-training induces catastrophic capability overwriting (formally bounded by our Subspace Interference Theorem), geometric representation editing hits an acute Pareto cliff, and condition gating suffers from spurious length shortcuts. We introduced Decoupled System-Domain Adaptation (DSDA), an integrated post-training and inference framework that eliminates these vulnerabilities through semantic, manifold, and causal decoupling. Validated across both 9B hybrid linear-attention and 27B dense self-attention models under 5-seed statistical protocols, our findings provide rigorous architectural and methodological foundations for deploying robust, controllable, and highly specialized autonomous system agents in mission-critical environments.
+In this work, we deconstructed the empirical failure modes that arise when fine-tuning hybrid linear-attention language models for specialized, low-level system tool environments. We demonstrated that standard supervised fine-tuning masks severe verbatim memorization, sequential multi-stage post-training induces catastrophic capability overwriting (formally bounded by Theorem~1 and Proposition~1), geometric representation editing hits an acute Pareto cliff, and condition gating suffers from spurious length shortcuts. We introduced Decoupled System-Domain Adaptation (DSDA), an integrated post-training and inference framework that eliminates these vulnerabilities through semantic, topological, manifold, and causal decoupling (Proposition~2) backed by mandatory serial reference mediation. Validated across 9B (`OxCoder-9B`) 5-seed local reproduction and 27B (`Qwen3.8-27B`) cross-scale telemetry, our findings provide rigorous architectural and methodological foundations for deploying robust, controllable, and specialized autonomous system agents in mission-critical environments.
 
-\bibliographystyle{plain}
+\bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \end{document}

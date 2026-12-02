@@ -14,7 +14,7 @@ To ensure complete transparency, empirical assets are partitioned into two expli
 | Cohort | Hardware & Environment | Covered Results | Included Artifacts |
 |---|---|---|---|
 | **Cohort A** (Full Local 5-Seed Reproduction) | Single 12 GB consumer GPU, `OxCoder-9B`, 22,243 $K=4$ samples, audited `eval_re_generalize.py` (`T=0`, binary 0/1 scoring) | **Table 2**, **Table 5**, **Table 3 (9B col)**, **Table 7 (Low-Level System row)** | Full per-seed `eval.json`, `m20.json`, `train-log.jsonl`, `summary.tsv` (`seeds 7, 11, 42, 128, 256`), `compute_repro_stats.py`, `verify_cohort_a_from_logs.py`, `multiseed-k10-and-m20strip.json` |
-| **Cohort B** (Archived Cloud A800 & External Benchmarks) | Decommissioned cloud A800 (80 GB) & earlier integrated pipeline | **Table 3 (27B col)**, **Table 4**, **Table 6 ($N=120$)**, **Table 7 (HumanEval / SWE-bench / BeaverTails)** | `reproduce_eval.py`, `build_causal_gate_dataset.py`, `re_clusters.py`, `augment_user_queries.py`, `eval_cases_re.py` |
+| **Cohort B** (Archived Cloud A800 & External Benchmarks, Single-Run Telemetry) | Decommissioned cloud A800 (80 GB), `Qwen3.8-27B`, & earlier integrated pipeline | **Table 3 (27B col)**, **Table 4**, **Table 6 ($N=120$)**, **Table 7 (HumanEval / SWE-bench / BeaverTails)** | `reproduce_eval.py`, `build_causal_gate_dataset.py`, `re_clusters.py`, `augment_user_queries.py`, `eval_cases_re.py` |
 
 ---
 
@@ -95,7 +95,7 @@ To ensure complete transparency, empirical assets are partitioned into two expli
 - `5b61c66a59107daa795b858476595d9be210fb6d9a902b57c81243e3689337ac`  `scripts/gpu_guard.py`
 - `543cc08f75dfb7a6dd116c9d259851e45b9c029bdbf36a727dee50b4d2982f73`  `scripts/re_clusters.py`
 - `64cdbd6565efe8b83fb956ae89979b2d08784051a417c3ba0a3ece4739263c42`  `scripts/rebuild_2a_data.py`
-- `f84234c63482e61df5c06a36135ff48a0c6d343c754a53740c0f1eaef64a16c0`  `scripts/reproduce_eval.py`
+- `a538b0b66d093b800c6fe4ffdb87f0fc41fb2cf0f73d9e6e59612c531f07bd94`  `scripts/reproduce_eval.py`
 - `fb5c937fd8af9182b40d2769c52a2763dc42c9557e84d3640fe1efae0a753045`  `scripts/toolname.py`
 - `663f33851442f8aa3023997ef8d8329ec048938f14f9a0311aa2d324144924fc`  `scripts/train_qlora9b.py`
 - `dc11e0cf71eca1d5258d6e2ad68bdcb13be7cda39828da2d2500c141bc199e54`  `scripts/verify_cohort_a_from_logs.py`
