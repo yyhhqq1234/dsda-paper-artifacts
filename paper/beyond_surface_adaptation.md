@@ -2,7 +2,7 @@
 
 **Hanqin Yang**¹, **Ping Shang**¹\*  
 *¹ Hangzhou Dianzi University, Hangzhou 310018, China*  
-*First Author: Hanqin Yang (Email: 2923165556@qq.com); \*Corresponding Author: Ping Shang*  
+*First Author: Hanqin Yang (Email: 25010710@hdu.edu.cn); \*Corresponding Author: Ping Shang (Email: shangping@hdu.edu.cn)*  
 
 ---
 
@@ -65,7 +65,7 @@ Language models are notoriously prone to learning spurious heuristics rather tha
 
 ### E. LLMs in Binary Reverse Engineering, Reference Monitors & Cyber Defense
 
-Integrating LLMs into security pipelines—such as binary reverse engineering, automated exploit mitigation, and vulnerability root-cause analysis—represents a frontier in autonomous cyber defense [23], [24]. Google Project Zero and Google DeepMind's Project Naptime and Big Sleep [31] demonstrated autonomous LLM-driven zero-day discovery in real-world codebases; FORGE [32] introduced feedback-driven execution via a Dynamic Forest of Agents for firmware binary analysis; and the NDSS 2026 empirical study *Decompiling the Synergy* [33] revealed that while LLMs accelerate novice reverse engineering, hallucinated outputs impose substantial verification taxes on experts. For large toolsets, ToolGen [34] embeds tool identities as generative virtual tokens, whereas in system-level agent security, Google DeepMind's CaMeL [30] enforces control/data flow separation through capability-based reference monitors. However, these frameworks rely on frontier cloud models or high-level dataflow sandboxing without addressing the fine-tuning pathologies of compact open-weight models (9B/27B) in low-entropy, zero-fault kernel environments (Windows kernel driver bridges, IDA Pro/Ghidra). Our DSDA framework fills this parameter-specialization gap and complements CaMeL-style capability isolation at the kernel/causal-gating boundary ($\hat{G} + \mathcal{M}_{\text{ref}}$).
+Integrating LLMs into security pipelines—such as binary reverse engineering, automated exploit mitigation, and vulnerability root-cause analysis—represents a frontier in autonomous cyber defense [23], [24]. In the information forensics and security literature, recent advances include Malsight [38] for iterative binary malware summarization, heap-aware static binary data-flow vulnerability detection [39], and heterogeneous graph code vulnerability representation (HeVulD) [40]. Complementing these static and summarization pipelines, Google Project Zero and Google DeepMind's Project Naptime and Big Sleep [31] demonstrated autonomous LLM-driven zero-day discovery in real-world codebases; FORGE [32] introduced feedback-driven execution via a Dynamic Forest of Agents for firmware binary analysis; and the NDSS 2026 empirical study *Decompiling the Synergy* [33] revealed that while LLMs accelerate novice reverse engineering, hallucinated outputs impose substantial verification taxes on experts. For large toolsets, ToolGen [34] embeds tool identities as generative virtual tokens, whereas in system-level agent security, Google DeepMind's CaMeL [30] and its computer-use extension [37] enforce control/data flow separation through capability-based reference monitors while exposing residual *Branch Steering* risks against semantic perception. However, these frameworks rely on frontier cloud models or high-level dataflow sandboxing without addressing the fine-tuning pathologies of compact open-weight models (9B/27B) in low-entropy, zero-fault kernel environments (Windows kernel driver bridges, IDA Pro/Ghidra). Our DSDA framework fills this parameter-specialization gap and complements CaMeL-style capability isolation at the kernel/causal-gating boundary ($\hat{G} + \mathcal{M}_{\text{ref}}$).
 
 ---
 
@@ -747,4 +747,8 @@ In this work, we deconstructed the empirical failure modes that arise when fine-
 [33] Z. L. Basque, S. Doria, A. Soneji, et al., "Decompiling the synergy: An empirical study of human-LLM teaming in software reverse engineering," in *Proc. Netw. Distrib. Syst. Secur. Symp. (NDSS)*, San Diego, CA, USA, 2026. (Best Paper Award).  
 [34] R. Wang, X. Han, L. Ji, S. Wang, T. Baldwin, and H. Li, "ToolGen: Unified tool retrieval and calling via generation," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, Singapore, 2025.  
 [35] C. Zheng, J. Zhu, J. Lin, et al., "CoLD: Counterfactually-guided length debiasing for process reward models in mathematical reasoning," in *Adv. Neural Inf. Process. Syst. (NeurIPS)*, 2026. (arXiv:2507.15698).  
-[36] S. Gui and S. Ji, "Mitigating spurious correlations in LLMs via causality-aware post-training," *arXiv preprint arXiv:2506.09433*, 2025.
+[36] S. Gui and S. Ji, "Mitigating spurious correlations in LLMs via causality-aware post-training," *arXiv preprint arXiv:2506.09433*, 2025.  
+[37] H. Foerster, T. Blanchard, K. Nikolić, et al., "CaMeLs can use computers too: System-level security for computer use agents," *arXiv preprint arXiv:2601.09923*, 2026.  
+[38] H. Lu, H. Peng, G. Nan, et al., "Malsight: Exploring malicious source code and benign pseudocode for iterative binary malware summarization," *IEEE Trans. Inf. Forensics Security*, vol. 20, pp. 6733–6747, 2025.  
+[39] H. Huang, K. Zhu, Z. Li, and R. Liao, "A static vulnerability detection method for binary software based on heap-aware data flow analysis," *IEEE Trans. Inf. Forensics Security*, vol. 20, pp. 7748–7763, 2025.  
+[40] Y. Huang, M. He, X. Wang, and J. Zhang, "HeVulD: A static vulnerability detection method using heterogeneous graph code representation," *IEEE Trans. Inf. Forensics Security*, vol. 19, pp. 9129–9144, 2024.

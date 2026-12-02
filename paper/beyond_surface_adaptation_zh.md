@@ -2,7 +2,7 @@
 
 **杨涵钦**¹，**尚平**¹\*  
 (¹ 杭州电子科技大学，浙江 杭州 310018，中国)  
-(第一作者：杨涵钦，电子邮箱：2923165556@qq.com；\* 通讯作者：尚平)  
+(第一作者：杨涵钦，电子邮箱：25010710@hdu.edu.cn；\* 通讯作者：尚平，电子邮箱：shangping@hdu.edu.cn)  
 
 ---
 
@@ -77,7 +77,7 @@
 现有研究表明语言模型在微调与偏好对齐中极易捕捉表面形式的虚假关联而非稳健因果逻辑[20]。常见的虚假偏置包括提示词位置偏置、冗长与响应长度偏置以及特定格式标记奖励等[21, 22]。在推理与后训练去偏方面，CoLD[35] 利用反事实推理消除了数学过程奖励模型（PRM）中的冗长打分偏置，CAPT[36] 则通过事件估计与干预分离缓解了预训练虚假关联带来的分布外失效。然而，上述研究主要针对数学评分或通用逻辑推理；在安全访问控制领域，长度偏置会直接演变为越权绕过漏洞。本文进一步将条件安全门控微调置于 Pearl 的结构因果模型（SCM）[20] 分析框架之下，将正负样本 8.4:1 词元长度失衡形式化为类似于 CWE-863 的授权绕过路径，提出了针对 $(Z_{\text{intent}}, A_{\text{auth}})$ 的 $2\times 2$ 反事实等长配对协议，并证明了残余长度混淆的 $\mathcal{O}(\sqrt{\epsilon})$ Pinsker 界。
 
 ### 2.5  自主系统智能体、参考监视器与逆向工程环境
-将大语言模型集成到网络安全与逆向工程工作流中——如自动化漏洞根因分析、二进制逆向分析、动态恶意代码防御与补丁生成——已成为自主网络防御的前沿研究方向[23, 24]。Google Project Zero 与 Google DeepMind 联合提出的 Project Naptime 与 Big Sleep[31] 展示了前沿云端大模型结合调试与模糊测试闭环自动发现真实零日漏洞的能力；FORGE[32] 提出基于反馈驱动执行的动态智能体森林（FoA）以提升固件二进制分析精度；NDSS 2026 最佳论文 *Decompiling the Synergy*[33] 则通过大规模人机逆向实验揭示了 LLM 辅助虽然加速初学者的分诊效率，却也给专家带来显著的幻觉核验负担。在工具检索维度，ToolGen[34] 通过虚拟词元生成式调用将工具库扩展至数万级别，但在底层零容错内核环境中仍存在词元幻觉风险；在安全架构维度，Google DeepMind 提出的 CaMeL[30] 通过特权/隔离双模型与基于能力令牌的参考监视器在设计层阻断间接提示注入。然而，上述系统主要依赖高容量云端前沿模型编排或高层数据流隔离，尚未解决紧凑型开源模型（9B/27B）在低操作熵、零容错底层环境（Windows 内核驱动 IOCTL、IDA Pro/Ghidra 联动）微调时暴露的记忆化假象、LoRA 子空间覆盖与因果门控长度偏置病理。本文提出的 DSDA 在参数特化层填补了这一空白，并与 CaMeL 的系统级能力隔离思想形成底层内核与因果门控协同（$\hat{G} + \mathcal{M}_{\text{ref}}$）。
+将大语言模型集成到网络安全与逆向工程工作流中——如自动化漏洞根因分析、二进制逆向分析、动态恶意代码防御与补丁生成——已成为自主网络防御的前沿研究方向[23, 24]。在信息取证与系统安全领域，最新进展包括面向二进制恶意代码迭代摘要的 Malsight[38]、基于堆感知数据流分析的二进制静态漏洞检测[39] 以及异构图代码漏洞表征 HeVulD[40]。与之互补，Google Project Zero 与 Google DeepMind 联合提出的 Project Naptime 与 Big Sleep[31] 展示了前沿云端大模型结合调试与模糊测试闭环自动发现真实零日漏洞的能力；FORGE[32] 提出基于反馈驱动执行的动态智能体森林（FoA）以提升固件二进制分析精度；NDSS 2026 最佳论文 *Decompiling the Synergy*[33] 则通过大规模人机逆向实验揭示了 LLM 辅助虽然加速初学者的分诊效率，却也给专家带来显著的幻觉核验负担。在工具检索维度，ToolGen[34] 通过虚拟词元生成式调用将工具库扩展至数万级别，但在底层零容错内核环境中仍存在词元幻觉风险；在安全架构维度，Google DeepMind 提出的 CaMeL[30] 及其面向计算机操作智能体的系统级安全扩展[37] 通过特权/隔离双模型与基于能力令牌的参考监视器在设计层阻断间接提示注入，同时揭示了针对语义感知层的分支诱导（Branch Steering）攻击风险。然而，上述系统主要依赖高容量云端前沿模型编排或高层数据流隔离，尚未解决紧凑型开源模型（9B/27B）在低操作熵、零容错底层环境（Windows 内核驱动 IOCTL、IDA Pro/Ghidra 联动）微调时暴露的记忆化假象、LoRA 子空间覆盖与因果门控长度偏置病理。本文提出的 DSDA 在参数特化层填补了这一空白，并与 CaMeL 的系统级能力隔离思想形成底层内核与因果门控协同（$\hat{G} + \mathcal{M}_{\text{ref}}$）。
 
 ---
 
@@ -740,4 +740,8 @@ $$\text{GateLeak} \triangleq \frac{1}{N_{\text{unauth}}} \sum_{i=1}^{N_{\text{un
 [33] BASQUE Z L, DORIA S, SONEJI A, et al. Decompiling the synergy: An empirical study of human-LLM teaming in software reverse engineering[C]//Proceedings of the Network and Distributed System Security Symposium (NDSS). San Diego: Internet Society, 2026. (Best Paper Award).  
 [34] WANG R, HAN X, JI L, et al. ToolGen: Unified tool retrieval and calling via generation[C]//Proceedings of the International Conference on Learning Representations (ICLR). Singapore: OpenReview.net, 2025.  
 [35] ZHENG C, ZHU J, LIN J, et al. CoLD: Counterfactually-guided length debiasing for process reward models in mathematical reasoning[C]//Advances in Neural Information Processing Systems (NeurIPS). 2026. (arXiv:2507.15698).  
-[36] GUI S, JI S. Mitigating spurious correlations in LLMs via causality-aware post-training[J/OL]. arXiv preprint arXiv:2506.09433, 2025.
+[36] GUI S, JI S. Mitigating spurious correlations in LLMs via causality-aware post-training[J/OL]. arXiv preprint arXiv:2506.09433, 2025.  
+[37] FOERSTER H, BLANCHARD T, NIKOLIC K, et al. CaMeLs can use computers too: System-level security for computer use agents[J/OL]. arXiv preprint arXiv:2601.09923, 2026.  
+[38] LU H, PENG H, NAN G, et al. Malsight: Exploring malicious source code and benign pseudocode for iterative binary malware summarization[J]. IEEE Transactions on Information Forensics and Security, 2025, 20: 6733-6747.  
+[39] HUANG H, ZHU K, LI Z, et al. A static vulnerability detection method for binary software based on heap-aware data flow analysis[J]. IEEE Transactions on Information Forensics and Security, 2025, 20: 7748-7763.  
+[40] HUANG Y, HE M, WANG X, et al. HeVulD: A static vulnerability detection method using heterogeneous graph code representation[J]. IEEE Transactions on Information Forensics and Security, 2024, 19: 9129-9144.
