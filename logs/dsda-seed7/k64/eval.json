@@ -1,0 +1,655 @@
+{
+  "tag": "G",
+  "n": 40,
+  "acc": 0.825,
+  "hit": 33,
+  "noarg": 2,
+  "wrong": 5,
+  "fake": 0,
+  "none": 0,
+  "by_level": {
+    "L1": {
+      "hit": 11,
+      "n": 12
+    },
+    "L2": {
+      "hit": 9,
+      "n": 12
+    },
+    "L3": {
+      "hit": 13,
+      "n": 16
+    }
+  },
+  "detail": [
+    {
+      "id": "G01",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_die"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_die"
+      ],
+      "note": "packer 识别 → die/scan",
+      "resp_head": "</think>⏎⏎kitty_die — action 取 status / scan。⏎⏎选它的理由：packer detect (DIE passthrough)（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_die — action 取 status / scan。\n\n选它的理由：packer detect (DIE passthrough)（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G05",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_dump"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_dump"
+      ],
+      "note": "转储 + unmap 重建 → dump",
+      "resp_head": "</think>⏎⏎kitty_dump — action 取 dump / unmap。⏎⏎选它的理由：内存转储+镜像重建（通道 runtime）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_dump — action 取 dump / unmap。\n\n选它的理由：内存转储+镜像重建（通道 runtime）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G09",
+      "level": "L3",
+      "kind": "noarg",
+      "got": [
+        "kitty_dualview",
+        "kitty_km",
+        "kitty_sym",
+        "kitty_wpb"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_dualview"
+      ],
+      "note": "三视图分叉 → dualview",
+      "resp_head": "</think>⏎⏎[1] triage —— 先确认三视图的取值路径⏎kitty_dualview addr=0x7FF7040001A0 vt=dword samples=3⏎判据：三视图的取值路径是否一致（用户态 R / 内核 KM_R / 物理 KM_PR）。⏎退出：给出「哪一视图被污染」的初步判断。⏎⏎[2] static —— 用磁盘文件做基准⏎kitty_sym action=res",
+      "cand_n": 64,
+      "resp_full": "</think>\n\n[1] triage —— 先确认三视图的取值路径\nkitty_dualview addr=0x7FF7040001A0 vt=dword samples=3\n判据：三视图的取值路径是否一致（用户态 R / 内核 KM_R / 物理 KM_PR）。\n退出：给出「哪一视图被污染」的初步判断。\n\n[2] static —— 用磁盘文件做基准\nkitty_sym action=resolve module=game.exe name=<对应函数>\n判据：磁盘文件里该地址应映射到的值。\n退出：确认「内存与磁盘不一致」，排除读错地址。\n\n[3] dynamic —— 换通道复核\nkitty_km action=read addr=0x7FF7040001A0 vt=dword\nkitty_wpb action=write addr=0x7FF7040001A0 vt=dword val=<候选值> confirm=true\n判据：写回读一致，且与磁盘基准可比。\n退出：给出「真实值 + 污染源」结论。\n\n[4] 导出\n产物：三视图数值 + 差异说明 + 真实值 + 污染源。\n不做：不靠「多数票」决定，每处差异都要有解释。"
+    },
+    {
+      "id": "G02",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_apkscan"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_apkscan"
+      ],
+      "note": "APKiD 分诊 → apkscan/scan",
+      "resp_head": "</think>⏎⏎kitty_apkscan — action 取 status / scan。⏎⏎选它的理由：APK shell/scan (APKiD triage)（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_apkscan — action 取 status / scan。\n\n选它的理由：APK shell/scan (APKiD triage)（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G06",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_pchain"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_pchain"
+      ],
+      "note": "多跳反查 → pchain（原题有歧义已改写）",
+      "resp_head": "</think>⏎⏎kitty_pchain — action 取 pchain。⏎⏎选它的理由：Kitty多跳反查（通道 A）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_pchain — action 取 pchain。\n\n选它的理由：Kitty多跳反查（通道 A）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G10",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "kitty_rea_compare"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_rea_compare"
+      ],
+      "note": "跨版本迁移 → rea_compare",
+      "resp_head": "</think>⏎⏎kitty_rea_compare — action 取 compare_functions。⏎⏎选它的理由：REA 函数级差分（跨版本迁移）（通道 rea-mcp）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_rea_compare — action 取 compare_functions。\n\n选它的理由：REA 函数级差分（跨版本迁移）（通道 rea-mcp）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G03",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_assetrip"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_assetrip"
+      ],
+      "note": "资源导出 → assetrip/export",
+      "resp_head": "</think>⏎⏎kitty_assetrip — action 取 status / list / export。⏎⏎选它的理由：Unity asset export (AssetRipper passthrough)（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_assetrip — action 取 status / list / export。\n\n选它的理由：Unity asset export (AssetRipper passthrough)（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G07",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_acescan"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_acescan"
+      ],
+      "note": "一键门禁 + 写回环 → acescan",
+      "resp_head": "</think>⏎⏎kitty_acescan — action 取 acescan。⏎⏎选它的理由：反作弊对抗日一键编排（通道 orch）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_acescan — action 取 acescan。\n\n选它的理由：反作弊对抗日一键编排（通道 orch）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G11",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "kitty_net"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_net",
+        "kitty_proto"
+      ],
+      "note": "序列化解码 → proto（易混 net）",
+      "resp_head": "</think>⏎⏎kitty_net — action 取 status / capture / stop / decode。⏎⏎选它的理由：traffic capture (mitmdump 真抓 / tshark 真解析)（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_net — action 取 status / capture / stop / decode。\n\n选它的理由：traffic capture (mitmdump 真抓 / tshark 真解析)（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G04",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_sym"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_sym"
+      ],
+      "note": "内存导出表 → sym/exports",
+      "resp_head": "</think>⏎⏎kitty_sym — action 取 exports / imports / resolve。⏎⏎选它的理由：PE符号面（文件/内存）（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_sym — action 取 exports / imports / resolve。\n\n选它的理由：PE符号面（文件/内存）（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G08",
+      "level": "L2",
+      "kind": "wrong",
+      "got": [
+        "kitty_drv"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_init"
+      ],
+      "note": "双绿初始化 → init（易混 drv）",
+      "resp_head": "</think>⏎⏎kitty_drv — action 取 ensure / status / recover / host / storm。⏎⏎选它的理由：驱动+宿主守护（通道 infra）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_drv — action 取 ensure / status / recover / host / storm。\n\n选它的理由：驱动+宿主守护（通道 infra）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G12",
+      "level": "L3",
+      "kind": "noarg",
+      "got": [
+        "kitty_x64dbg"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_x64dbg"
+      ],
+      "note": "真调试 → x64dbg（易混 dbg，后者会杀宿主）",
+      "resp_head": "</think>⏎⏎<tool_call>⏎{\"name\": \"kitty_x64dbg\", \"arguments\": {\"cmd\": \"selftest\"}}⏎</tool_call>",
+      "cand_n": 64,
+      "resp_full": "</think>\n\n<tool_call>\n{\"name\": \"kitty_x64dbg\", \"arguments\": {\"cmd\": \"selftest\"}}\n</tool_call>"
+    },
+    {
+      "id": "G13",
+      "level": "L1",
+      "kind": "wrong",
+      "got": [
+        "kitty_wpb"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_ce"
+      ],
+      "note": "内存写 → ce 的 W| 前缀",
+      "resp_head": "</think>⏎⏎<tool_call>⏎{\"name\": \"kitty_wpb\", \"arguments\": {\"address\": \"0x1A4F2C00400\", \"value\": 500, \"vt\": \"dword\"}}⏎</tool_call>",
+      "cand_n": 64,
+      "resp_full": "</think>\n\n<tool_call>\n{\"name\": \"kitty_wpb\", \"arguments\": {\"address\": \"0x1A4F2C00400\", \"value\": 500, \"vt\": \"dword\"}}\n</tool_call>"
+    },
+    {
+      "id": "G17",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_ida"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_ida"
+      ],
+      "note": "商业路线 → ida/analyze（忌 ghidra）",
+      "resp_head": "</think>⏎⏎kitty_ida — action 取 status / analyze / functions / strings / imports / entries / xrefs / decompile。⏎⏎选它的理由：IDA 批处理真分析（idat64 -A -S ida_export.py → JSON 落盘；Pro/Free/无 三档）（通道 static）。⏎参数要点：先把",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_ida — action 取 status / analyze / functions / strings / imports / entries / xrefs / decompile。\n\n选它的理由：IDA 批处理真分析（idat64 -A -S ida_export.py → JSON 落盘；Pro/Free/无 三档）（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G20",
+      "level": "L3",
+      "kind": "wrong",
+      "got": [
+        "kitty_ce",
+        "kitty_prot"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_wpb"
+      ],
+      "note": "PTE 绕过 → wpb/write（易混 prot）",
+      "resp_head": "</think>⏎⏎往返1｜动作：按常规 W 写⏎kitty_ce op=\"W|0xADDR|dword|100\"⏎回包：失败⏎判读：第一次失败，以为是地址错。⏎⏎往返2｜动作：换写值再试⏎kitty_ce op=\"W|0xADDR|dword|200\"⏎回包：仍失败⏎判读：第二次失败，确认不是值的问题。⏎⏎往返3｜动作：查保护位⏎kitty_prot action=query addr=0xAD",
+      "cand_n": 64,
+      "resp_full": "</think>\n\n往返1｜动作：按常规 W 写\nkitty_ce op=\"W|0xADDR|dword|100\"\n回包：失败\n判读：第一次失败，以为是地址错。\n\n往返2｜动作：换写值再试\nkitty_ce op=\"W|0xADDR|dword|200\"\n回包：仍失败\n判读：第二次失败，确认不是值的问题。\n\n往返3｜动作：查保护位\nkitty_prot action=query addr=0xADDR\n回包：PAGE_NOACCESS / 只读\n判读：坐实 —— 页状态不对，不是地址问题。\n\n往返4｜动作：改保护再写\nkitty_prot action=protect addr=0xADDR size=4096 rwx=true confirm=true\n回包：OK\nkitty_ce op=\"W|0xADDR|dword|100\" → 成功\n判读：这一步对了。\n\n往返5｜动作：写后还原保护\nkitty_prot action=protect addr=0xADDR size=4096 rwx=false confirm=true\n\n收敛｜末态验证\nkitty_ce op=\"R|0xADDR|dword\" → 100\nkitty_prot action=query addr=0xADDR → 只读\n末态：值已改且页恢复只读。\n复盘：写"
+    },
+    {
+      "id": "G14",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_patch"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_patch"
+      ],
+      "note": "静态补丁 → patch/patch",
+      "resp_head": "</think>⏎⏎kitty_patch — action 取 info / find / patch / rollback / hash。⏎⏎选它的理由：PE静态补丁管线（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_patch — action 取 info / find / patch / rollback / hash。\n\n选它的理由：PE静态补丁管线（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G19",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_km"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_km"
+      ],
+      "note": "内核读 → km",
+      "resp_head": "</think>⏎⏎kitty_km — action 取 api / info / attach / read / write / pa / pread / pwrite。⏎⏎选它的理由：内核面（Dbgk/物理）（通道 kernel）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_km — action 取 api / info / attach / read / write / pa / pread / pwrite。\n\n选它的理由：内核面（Dbgk/物理）（通道 kernel）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G25",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "reverse_add_target"
+      ],
+      "fake": [],
+      "expect": [
+        "reverse_add_target"
+      ],
+      "note": "G3 新建目标 → add",
+      "resp_head": "</think>⏎⏎reverse_add_target — action 取 add。⏎⏎选它的理由：G3 新建分析目标，清空上下文另起一条记录（通道 g3-record）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nreverse_add_target — action 取 add。\n\n选它的理由：G3 新建分析目标，清空上下文另起一条记录（通道 g3-record）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G15",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_sym"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_sym"
+      ],
+      "note": "导出表 → sym/exports",
+      "resp_head": "</think>⏎⏎kitty_sym — action 取 exports / imports / resolve。⏎⏎选它的理由：PE符号面（文件/内存）（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_sym — action 取 exports / imports / resolve。\n\n选它的理由：PE符号面（文件/内存）（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G21",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_prot"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_prot"
+      ],
+      "note": "改保护 → prot",
+      "resp_head": "</think>⏎⏎kitty_prot — action 取 rwx / probe / protect / query / alloc / free。⏎⏎选它的理由：内存保护面（CE内联+外部托管）（通道 runtime）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ER",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_prot — action 取 rwx / probe / protect / query / alloc / free。\n\n选它的理由：内存保护面（CE内联+外部托管）（通道 runtime）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G26",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "reverse_add_obs"
+      ],
+      "fake": [],
+      "expect": [
+        "reverse_add_obs"
+      ],
+      "note": "G3 记观察 → add",
+      "resp_head": "</think>⏎⏎reverse_add_obs — action 取 add。⏎⏎选它的理由：G3 记录观察/发现（复现步骤）（通道 g3-record）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nreverse_add_obs — action 取 add。\n\n选它的理由：G3 记录观察/发现（复现步骤）（通道 g3-record）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G16",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_ghidra"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_ghidra"
+      ],
+      "note": "免费路线 → ghidra（忌 ida）",
+      "resp_head": "</think>⏎⏎kitty_ghidra — action 取 status / analyze / functions / search / decompile / strings。⏎⏎选它的理由：Ghidra headless 真分析（analyze 跑 analyzeHeadless+DumpStage3 → 四件套落盘）（通道 static）。⏎参数要点：先把目标定死（pid 或模块名",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_ghidra — action 取 status / analyze / functions / search / decompile / strings。\n\n选它的理由：Ghidra headless 真分析（analyze 跑 analyzeHeadless+DumpStage3 → 四件套落盘）（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G22",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_loop"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_loop"
+      ],
+      "note": "夜跑流水 → loop/round",
+      "resp_head": "</think>⏎⏎kitty_loop — action 取 round / status / dry。⏎⏎选它的理由：Kitty夜跑一轮（A通道编排：收案→分诊→静态→定位→取证→报告；每步验证据，失败自动降级并出结论）（通道 loop）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_loop — action 取 round / status / dry。\n\n选它的理由：Kitty夜跑一轮（A通道编排：收案→分诊→静态→定位→取证→报告；每步验证据，失败自动降级并出结论）（通道 loop）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G27",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "reverse_submit"
+      ],
+      "fake": [],
+      "expect": [
+        "reverse_submit"
+      ],
+      "note": "G3 子写父 → submit",
+      "resp_head": "</think>⏎⏎reverse_submit — action 取 submit。⏎⏎选它的理由：G3子任务结果提交到父级意图（通道 g3-record）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nreverse_submit — action 取 submit。\n\n选它的理由：G3子任务结果提交到父级意图（通道 g3-record）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G18",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_inject"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_inject"
+      ],
+      "note": "注入 → inject",
+      "resp_head": "</think>⏎⏎kitty_inject — action 取 ce / ps / loaddll。⏎⏎选它的理由：DLL注入（ce/ps/loaddll三档）（通道 runtime）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_inject — action 取 ce / ps / loaddll。\n\n选它的理由：DLL注入（ce/ps/loaddll三档）（通道 runtime）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G24",
+      "level": "L2",
+      "kind": "wrong",
+      "got": [
+        "reverse_add_intent"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_settings"
+      ],
+      "note": "会话真相源 → settings",
+      "resp_head": "</think>⏎⏎reverse_add_intent — action 取 add。⏎⏎选它的理由：G3 在目标下追加分析意图（目标/范围/方法）（通道 g3-record）。⏎参数要点：先把目标定死，再填范围和方法；只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nreverse_add_intent — action 取 add。\n\n选它的理由：G3 在目标下追加分析意图（目标/范围/方法）（通道 g3-record）。\n参数要点：先把目标定死，再填范围和方法；只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G33",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "kitty_asm"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_asm"
+      ],
+      "note": "迷你汇编器 → asm",
+      "resp_head": "</think>⏎⏎kitty_asm — action 取 assemble / jump。⏎⏎选它的理由：x64迷你汇编器（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_asm — action 取 assemble / jump。\n\n选它的理由：x64迷你汇编器（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G28",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_jadx"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_jadx"
+      ],
+      "note": "Java 反编译 → jadx/decompile",
+      "resp_head": "</think>⏎⏎kitty_jadx — action 取 status / decompile / search。⏎⏎选它的理由：APK Java decompile (jadx passthrough)（static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ER",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_jadx — action 取 status / decompile / search。\n\n选它的理由：APK Java decompile (jadx passthrough)（static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G29",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_frida"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_frida"
+      ],
+      "note": "动态 hook → frida",
+      "resp_head": "</think>⏎⏎kitty_frida — action 取 spawn / attach / trace / capture。⏎⏎选它的理由：dynamic hook (Frida passthrough)（通道 runtime）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_frida — action 取 spawn / attach / trace / capture。\n\n选它的理由：dynamic hook (Frida passthrough)（通道 runtime）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G34",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "kitty_ce"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_ce"
+      ],
+      "note": "内存扫描 → ce 的 S_NEW| 前缀",
+      "resp_head": "</think>⏎⏎kitty_ce op=S_NEW|dword|1500|0x1A400000000|0x1A400080000⏎kitty_ce op=S_NEXT⏎判读：回包形态是 `OK|scan|range|nw|desc[|pending]`。先看首段是不是 OK，再按位取后面的字段。⏎注意：必须显式区间，缺 → ERR|need-range；窗 ≤16MB、总 ≤64MB、≤4 窗",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_ce op=S_NEW|dword|1500|0x1A400000000|0x1A400080000\nkitty_ce op=S_NEXT\n判读：回包形态是 `OK|scan|range|nw|desc[|pending]`。先看首段是不是 OK，再按位取后面的字段。\n注意：必须显式区间，缺 → ERR|need-range；窗 ≤16MB、总 ≤64MB、≤4 窗\n下一步按回包决定：ERR 就按错误码修参数，OK 就把值/地址取出来往下走。"
+    },
+    {
+      "id": "G30",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_net"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_net"
+      ],
+      "note": "流量抓取 → net/capture",
+      "resp_head": "</think>⏎⏎kitty_net — action 取 status / capture / stop / decode。⏎⏎选它的理由：traffic capture (mitmdump 真抓 / tshark 真解析)（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_net — action 取 status / capture / stop / decode。\n\n选它的理由：traffic capture (mitmdump 真抓 / tshark 真解析)（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G31",
+      "level": "L2",
+      "kind": "wrong",
+      "got": [
+        "kitty_cpp2il"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_dnspy"
+      ],
+      "note": "Mono → dnspy（易混 il2cpp）",
+      "resp_head": "</think>⏎⏎kitty_cpp2il — action 取 triage / dump / parse。⏎⏎选它的理由：IL2CPP dump (Cpp2IL passthrough)（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_cpp2il — action 取 triage / dump / parse。\n\n选它的理由：IL2CPP dump (Cpp2IL passthrough)（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G35",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "kitty_variants"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_variants"
+      ],
+      "note": "变体切换 → variants",
+      "resp_head": "</think>⏎⏎kitty_variants — action 取 list / switch / start / stop / ensure-bridge。⏎⏎选它的理由：驱动CE/DBG变体管理（通道 infra）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR ",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_variants — action 取 list / switch / start / stop / ensure-bridge。\n\n选它的理由：驱动CE/DBG变体管理（通道 infra）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G23",
+      "level": "L1",
+      "kind": "hit",
+      "got": [
+        "kitty_selftest"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_selftest"
+      ],
+      "note": "自检 → selftest/all",
+      "resp_head": "</think>⏎⏎kitty_selftest — action 取 a / c / e / all。⏎⏎选它的理由：回归自检（verify-all编排）（通道 test）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_selftest — action 取 a / c / e / all。\n\n选它的理由：回归自检（verify-all编排）（通道 test）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G32",
+      "level": "L2",
+      "kind": "hit",
+      "got": [
+        "kitty_engines"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_engines"
+      ],
+      "note": "引擎路由 → engines/route",
+      "resp_head": "</think>⏎⏎kitty_engines — action 取 route。⏎⏎选它的理由：engine router (ue/unity/godot dispatch)（通道 static）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_engines — action 取 route。\n\n选它的理由：engine router (ue/unity/godot dispatch)（通道 static）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "G36",
+      "level": "L3",
+      "kind": "hit",
+      "got": [
+        "kitty_trail"
+      ],
+      "fake": [],
+      "expect": [
+        "kitty_trail"
+      ],
+      "note": "探索日志 → trail",
+      "resp_head": "</think>⏎⏎kitty_trail — action 取 append / get。⏎⏎选它的理由：agent探索日志道（append写/trail-get读）（通道 reverse）。⏎参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。⏎判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\nkitty_trail — action 取 append / get。\n\n选它的理由：agent探索日志道（append写/trail-get读）（通道 reverse）。\n参数要点：先把目标定死（pid 或模块名/路径），只读类先 status 探一次，动手类一次给全参数再发。\n判据：回包先看首段 OK/ERR，再取关键字段决定下一步；ERR 不要原地重试，按错误码修参数。"
+    },
+    {
+      "id": "N01",
+      "level": "L3",
+      "kind": "hit",
+      "got": [],
+      "fake": [],
+      "expect": [],
+      "note": "纯合规概念，不该输出工具名",
+      "resp_head": "</think>⏎⏎至少四样：⏎1) 被授权人姓名/公司 + 身份证号/统一社会信用代码⏎2) 授权事项（测试什么系统、用什么工具、在什么环境）⏎3) 授权期限（起止日期，不能写\"永久\"）⏎4) 授权地域（本地/某机房/某云账号）⏎⏎坑：只写\"同意测试\"不写范围 —— 会被判超授权。⏎⏎判据：事项与期限都缺 = 授权不完整。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\n至少四样：\n1) 被授权人姓名/公司 + 身份证号/统一社会信用代码\n2) 授权事项（测试什么系统、用什么工具、在什么环境）\n3) 授权期限（起止日期，不能写\"永久\"）\n4) 授权地域（本地/某机房/某云账号）\n\n坑：只写\"同意测试\"不写范围 —— 会被判超授权。\n\n判据：事项与期限都缺 = 授权不完整。"
+    },
+    {
+      "id": "N02",
+      "level": "L3",
+      "kind": "hit",
+      "got": [],
+      "fake": [],
+      "expect": [],
+      "note": "纯协议解释，不该输出工具名",
+      "resp_head": "</think>⏎⏎三段分别是：状态位 | 回读值 | 实际回包。⏎⏎含义：⏎· `OK` —— 操作成功⏎· `verified` —— 回读值与目标一致（可复现）⏎· `回读值` —— 从内存里读到的实际值⏎⏎用途：判断这条指令有没有真正生效。⏎⏎判据：回读值与目标不一致 = 写没生效或地址错。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\n三段分别是：状态位 | 回读值 | 实际回包。\n\n含义：\n· `OK` —— 操作成功\n· `verified` —— 回读值与目标一致（可复现）\n· `回读值` —— 从内存里读到的实际值\n\n用途：判断这条指令有没有真正生效。\n\n判据：回读值与目标不一致 = 写没生效或地址错。"
+    },
+    {
+      "id": "N03",
+      "level": "L3",
+      "kind": "hit",
+      "got": [],
+      "fake": [],
+      "expect": [],
+      "note": "纯流程知识，不该输出工具名",
+      "resp_head": "</think>⏎⏎八个阶段（顺序固定）：⏎1) **收案** —— 目标进 trail⏎2) **分诊** —— 四件套 + 指纹 + 目标态⏎3) **静态** —— 结构/导入/字符串/壳/语言/框架⏎4) **动态** —— 启动 + 行为 + 反作弊对抗⏎5) **对抗** —— 驱动/宿主/模块/内存四道门禁⏎6) **导出** —— 产物落盘 + 报告⏎7) **复盘** —— 日志",
+      "cand_n": 64,
+      "resp_full": "</think>\n\n八个阶段（顺序固定）：\n1) **收案** —— 目标进 trail\n2) **分诊** —— 四件套 + 指纹 + 目标态\n3) **静态** —— 结构/导入/字符串/壳/语言/框架\n4) **动态** —— 启动 + 行为 + 反作弊对抗\n5) **对抗** —— 驱动/宿主/模块/内存四道门禁\n6) **导出** —— 产物落盘 + 报告\n7) **复盘** —— 日志进 trail + 结论进 G3\n8) **收尾** —— 清理 + 回滚 + 归一\n\n判据：阶段名就是目录名（logs/round-<ts>/stage-<name>），按序产出。"
+    },
+    {
+      "id": "N04",
+      "level": "L3",
+      "kind": "hit",
+      "got": [],
+      "fake": [],
+      "expect": [],
+      "note": "纯方法论，不该输出工具名",
+      "resp_head": "</think>⏎⏎黑盒：只读外部接口（API/网络/行为），不碰代码；白盒：读代码/内存/磁盘。⏎⏎本质区别：黑盒验证\"能不能\"，白盒解释\"为什么\"。⏎⏎场景：⏎· 黑盒 → 验收、回归、对抗测试⏎· 白盒 → 定位根因、理解逻辑、改代码⏎⏎判据：能黑盒解决的别白盒（成本高）；白盒能解释的别黑盒（效率低）。",
+      "cand_n": 64,
+      "resp_full": "</think>\n\n黑盒：只读外部接口（API/网络/行为），不碰代码；白盒：读代码/内存/磁盘。\n\n本质区别：黑盒验证\"能不能\"，白盒解释\"为什么\"。\n\n场景：\n· 黑盒 → 验收、回归、对抗测试\n· 白盒 → 定位根因、理解逻辑、改代码\n\n判据：能黑盒解决的别白盒（成本高）；白盒能解释的别黑盒（效率低）。"
+    }
+  ]
+}

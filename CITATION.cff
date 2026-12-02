@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software or empirical artifact package, please cite the accompanying paper."
+title: "Beyond Surface Adaptation: Decoupled System-Domain Adaptation and Causal Gating for Autonomous Binary Reverse Engineering and Security Agents"
+authors:
+  - family-names: "Yang"
+    given-names: "Hanqin"
+    affiliation: "Hangzhou Dianzi University"
+    email: "2923165556@qq.com"
+  - family-names: "Shang"
+    given-names: "Ping"
+    affiliation: "Hangzhou Dianzi University"
+repository-code: "https://github.com/yyhhqq1234/dsda-paper-artifacts"
+license: "MIT"
+year: 2026

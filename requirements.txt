@@ -1,0 +1,17 @@
+# Minimal runtime dependencies for DSDA Cohort A evaluation & QLoRA training
+# Tier 1 (log & statistical verification via verify_cohort_a_from_logs.py / reproduce_eval.py):
+#   Python >= 3.10 standard library only (zero external packages required).
+#
+# Tier 2 (9B local inference evaluation via eval_re_generalize.py / z_m20_eval.py):
+torch>=2.4.0
+transformers>=4.49.0
+peft>=0.14.0
+bitsandbytes>=0.45.0
+accelerate>=1.2.0
+psutil>=5.9.0
+
+# Tier 3 (9B QLoRA training via train_qlora9b.py):
+datasets>=3.0.0
+trl>=0.12.0
+# Optional for ctx=8192 fused cross-entropy memory reduction:
+# liger-kernel>=0.4.0
